@@ -53,9 +53,6 @@
     }
   }
 {%- endstyle -%}
-{% render 'sticky-button' ,
-quiz_link:section.settings.quiz_link
-%}
 <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   {%- if section.blocks.size > 0 or section.settings.newsletter_enable or section.settings.show_social -%}
     <div class="footer__content-top page-width">
@@ -462,7 +459,7 @@ quiz_link:section.settings.quiz_link
           "id": "image",
           "label": "Image"
         },
-         {
+        {
           "type": "textarea",
           "id": "footer_disc",
           "label": "Discription"
@@ -501,23 +498,18 @@ quiz_link:section.settings.quiz_link
     }
   ],
   "settings": [
-      {
-          "type": "url",
-          "id": "quiz_link",
-          "label": "Quiz Link"
-        },
     {
-          "type": "image_picker",
-          "id": "bgimage",
-          "label": "Background Image"
-        },
-     {
-          "type": "richtext",
-          "id": "copy_text",
-          "default": "<p>All Rights Reserved © 2022 OCUSLEEP</p>",
-          "label": "Additional Copyright Text",
-          "info": "This text will show above \"All Rights Reserved\" line"
-        },
+      "type": "image_picker",
+      "id": "bgimage",
+      "label": "Background Image"
+    },
+    {
+      "type": "richtext",
+      "id": "copy_text",
+      "default": "<p>All Rights Reserved © 2022 OCUSLEEP</p>",
+      "label": "Additional Copyright Text",
+      "info": "This text will show above \"All Rights Reserved\" line"
+    },
     {
       "type": "select",
       "id": "color_scheme",
