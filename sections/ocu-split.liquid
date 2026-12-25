@@ -5,7 +5,7 @@
   {%- assign file = 'ocu-' | append: section.settings.photo | append: '.webp' -%}
   <img src="{{ file | asset_url }}" alt="{{ section.settings.alt | escape }}" width="1400" height="1000" loading="lazy" style="aspect-ratio: {{ section.settings.shape }}">
 {%- endif -%}</div>
-<div><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><div class="ocu-lead">{{ section.settings.text }}</div>{%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}</div>
+<div><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><div class="ocu-lead">{% render 'ocu-prices', text: section.settings.text %}</div>{%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}</div>
 </div></div>
 
 {% schema %}

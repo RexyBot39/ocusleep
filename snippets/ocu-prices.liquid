@@ -1,0 +1,22 @@
+{%- comment -%}
+  Prints text with live prices filled in from the OS-2, so wording always matches the product price.
+  In any text setting write: [plain price] [single price] [bifocal price] [progressive price]
+  Accepts: text (already escaped or rich text)
+{%- endcomment -%}
+{%- liquid
+  assign out = text
+  for variant in all_products['os-2'].variants
+    assign price = variant.price | money_without_trailing_zeros
+    case variant.title
+      when 'Non Prescription'
+        assign out = out | replace: '[plain price]', price
+      when 'Single Vision'
+        assign out = out | replace: '[single price]', price
+      when 'Bifocals'
+        assign out = out | replace: '[bifocal price]', price
+      when 'Progressives'
+        assign out = out | replace: '[progressive price]', price
+    endcase
+  endfor
+  echo out
+-%}

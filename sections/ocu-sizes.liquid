@@ -1,5 +1,5 @@
 <div class="ocu-sec ocu-pale" id="frames"><div class="ocu-in">
-  <div class="ocu-rowhead"><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+  <div class="ocu-rowhead"><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2>{%- assign sizes_text = section.settings.text | escape -%}<p>{% render 'ocu-prices', text: sizes_text %}</p></div>
   {%- assign frames = section.settings.collection.products | where: 'available' | sort: 'title' -%}
   {%- for product in frames -%}
     {%- capture fit -%}{%- render 'ocu-fact', product: product, fact: 'fit' -%}{%- endcapture -%}
@@ -28,7 +28,7 @@
       "type": "text",
       "id": "text",
       "label": "Text",
-      "default": "$95, or from $120 with your prescription"
+      "default": "[plain price], or from [single price] with your prescription"
     },
     {
       "type": "collection",

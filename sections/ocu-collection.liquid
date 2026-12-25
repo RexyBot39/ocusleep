@@ -1,5 +1,6 @@
 {%- assign hero_title = section.settings.heading | default: collection.title | escape -%}
-{%- assign hero_text = section.settings.text | escape -%}
+{%- assign escaped_text = section.settings.text | escape -%}
+{%- capture hero_text -%}{% render 'ocu-prices', text: escaped_text %}{%- endcapture -%}
 {% render 'ocu-page-hero', title: hero_title, text: hero_text, image: section.settings.image, photo: section.settings.photo %}
 
 <div class="ocu-sec ocu-pale" style="padding-top: clamp(44px, 5vw, 80px)"><div class="ocu-in">
