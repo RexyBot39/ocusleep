@@ -60,7 +60,8 @@
   </div>
   {% if section.settings.discription %}
   <div class="py-md-5 py-2 px-4"> {% if section.settings.discription_title %} <h3 class="f-28 text-blue py-4"> {{ section.settings.discription_title }} </h3>{% endif %}
-  <p>{{ section.settings.discription_detail }}</p></div>{% endif %}
+  {%- assign paragraphs = section.settings.discription_detail | newline_to_br | split: '<br />' -%}
+  <div class="ocu-paras">{%- for paragraph in paragraphs -%}{%- assign words = paragraph | strip -%}{%- if words != blank -%}<p>{{ words }}</p>{%- endif -%}{%- endfor -%}</div></div>{% endif %}
 </div>
 
 {% schema %}

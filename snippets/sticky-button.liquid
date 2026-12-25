@@ -1,3 +1,23 @@
-{%- if page.handle != 'sleep-quiz' and quiz_link != blank -%}
+{%- comment -%} Small quiz link. Appears once the shopper scrolls, steps aside for the footer. Not on account, 404 or quiz pages. {%- endcomment -%}
+{%- liquid
+  assign show_quiz = true
+  if page.handle == 'sleep-quiz' or quiz_link == blank or template.name == '404' or template.directory == 'customers'
+    assign show_quiz = false
+  endif
+-%}
+{%- if show_quiz -%}
   <a class="ocu-quizlink" href="{{ quiz_link }}">Take the sleep quiz</a>
+  <script>
+    (function () {
+      var link = document.querySelector('.ocu-quizlink');
+      function update() {
+        var footer = document.querySelector('footer.footer');
+        var footerShowing = footer && footer.getBoundingClientRect().top < window.innerHeight;
+        link.classList.toggle('is-on', window.scrollY > 200 && !footerShowing);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 {%- endif -%}

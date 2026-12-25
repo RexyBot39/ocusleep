@@ -375,6 +375,9 @@
 
 /* ---------- Floating quiz link ---------- */
 .ocu .ocu-quizlink { position: fixed; left: 20px; bottom: 20px; z-index: 20; background: var(--ocu-moon); color: var(--ocu-night); text-decoration: none; padding: 13px 20px; border-radius: var(--ocu-radius); font-weight: 500; font-size: 16px; line-height: 1.3; box-shadow: 0 4px 20px rgba(7,12,28,.28); }
+.ocu .ocu-quizlink { visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility .25s; }
+.ocu .ocu-quizlink.is-on { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ocu .ocu-quizlink { transition: none; } }
 .ocu .ocu-quizlink:hover { background: #fff; }
 .tpl-cart .ocu-quizlink, .tpl-product .ocu-quizlink, .tpl-page-add-prescription-lenses .ocu-quizlink, .tpl-page-contact .ocu-quizlink, .tpl-page-contact-us .ocu-quizlink { display: none; }
 
@@ -418,3 +421,6 @@
 .ocu-words .ocu-two { align-items: start; border-top: 1px solid currentColor; padding-top: 40px; }
 .ocu-words.ocu-pale { padding-top: 0; }
 .ocu-words__text p:first-child { margin-top: 0; }
+
+.ocu-paras { max-width: 760px; margin: 0 auto; }
+.ocu .ocu-paras p { margin: 0 0 20px; }
