@@ -1,0 +1,208 @@
+{%- style -%}
+
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+.banner_title{
+  color: #343264 !important;
+}
+
+  @media screen and (min-width: 767px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+     
+  }
+  .mobile-banner , .mobile-banner img{
+    max-width:clamp(350px,22vw,550px);
+    width:100%;
+    object-fit:contain;
+  }
+@media screen and (max-width: 600px) {
+    .section-{{ section.id }}-padding {
+        color: #fff !important;
+      overflow:hidden;
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+  
+    .banner_title{
+  color: #fff !important;
+}
+    }
+  @media screen and (max-width: 991px){
+  #{{ section.settings.Section_id }} {
+        background-image: url({{ section.settings.mob_banner_image | img_url: 'master' }});
+    background-position:center;
+    background-size: cover; 
+    display: flex;
+    align-items: center;
+   background-repeat:no-repeat;      
+}
+  } 
+           @media screen and (min-width: 1200px){
+    {% if section.settings.banner_image %} 
+    #{{ section.settings.Section_id }} {
+       
+         min-height: clamp(600px,40vw,900px) !important;     
+}
+   {% endif %} 
+           }
+     @media screen and (min-width: 600px){
+         #{{ section.settings.Section_id }} .banner_image-wrapper{    display: flex;
+    min-height: 350px;
+    align-items: flex-end;}
+     }
+    @media screen and (min-width: 992px){
+ {% if section.settings.banner_image %} 
+    #{{ section.settings.Section_id }} {
+        background-image: url({{ section.settings.banner_image | img_url: 'master' }});
+    background-position:center;
+    background-size: cover; 
+         min-height: clamp(500px,30vw,900px);
+    display: flex;
+    align-items: center;
+   background-repeat:no-repeat;      
+}
+   {% endif %} 
+  } 
+
+{%- endstyle -%}
+
+<div class="hero-banne-3  pages-width position-relative section-{{ section.id }}-padding" id='{{ section.settings.Section_id }}' >
+  <div class="container">
+    <div class="row justify-content-center justify-content-md-start align-items-center flex-md-row-reverse"> 
+    <div class="col-md-6 col-lg-5 row flex-column-reverse flex-md-row position-relative py-md-5  justify-content-center align-items-center">
+      <div class="{% if section.settings.content_alignment =="center" %}col-lg-12 col-12 pt-md-10
+        row justify-content-center justify-content-md-start text-center text-md-start 
+        {% elsif section.settings.content_alignment =="start" %}col-md-6 col-12 py-5 py-lg-0 {% endif %}">  
+        <h1 class='text-start banner_title text-uppercase fw-medium f-70 text-center text-md-start pt-5 pt-md-0'> {{ section.settings.title }}  </h1>
+       <span class="col-lg-8"> <p class='py-2'>{{ section.settings.subtitle }}</p>
+                   <a href="{{ section.settings.btn_url }}" class="button{% if section.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %} blue-button">
+                   {{ section.settings.btn_text | escape }}<span class="ps-4">{% render 'shopping-bag' %}</span></a>
+</span></div>
+      
+    </div>
+      <div class='col-12 col-md-6 mobile-banner slide_banner text-center pt-5 py-md-0'>
+      {% if section.settings.slide_image %}
+        <div class="banner_image-wrapper">
+  <img src="{{ section.settings.slide_image | img_url:"master" }}"  alt="ocu-sleep" class="img-fluid d-block d-lg-none">
+        </div>
+       {% else %}
+  <img src="https://cdn.shopify.com/s/files/1/0560/2233/5670/files/Rectangle_2551_0c2f481a-a4a9-496e-b8bf-08e2f8d59193.png" alt="ocu-sleep" class="img-fluid d-block d-lg-none">
+{% endif %}
+    </div>
+  </div>
+</div></div>
+
+{% schema %}
+  {
+    "name": "banner",
+    "settings": [
+      {
+      "type": "color_background",
+      "id": "Section_bg_color",
+      "label": "Section Backgroundgm Color",
+        "default":"#fff"
+    },
+      {
+      "type": "text",
+      "id": "Section_id",
+      "label": "Write Section Id"
+    },
+      {
+      "type": "text",
+      "id": "title",
+      "default": "SLEEP Glasses",
+      "label": "Heading"
+    },
+      
+      {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Our Ocusleep™ shatter-proof, impact-resistant lenses are crafted to meet",
+      "label": "Sub  Heading"
+    },
+       {
+           "type": "image_picker",
+           "id": "slide_image",
+           "label": "Slide Image"
+         },
+         {
+           "type": "image_picker",
+           "id": "banner_image",
+           "label": "Image background"
+         },
+     
+      {
+           "type": "image_picker",
+           "id": "mob_banner_image",
+           "label": "mobile-banner Image background"
+         },
+     {
+      "type": "text",
+      "id": "btn_text",
+      "default": "Shop All",
+      "label": "Button Text"
+    },
+     {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+        {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "start",
+      "label": "t:sections.image-with-text.settings.desktop_content_alignment.label"
+    },{
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+    ],
+    
+    "presets": [
+      {
+        "name": "Banner",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}
+

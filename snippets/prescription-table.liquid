@@ -1,0 +1,145 @@
+{% unless item.properties == empty %}
+<ul>
+  {% if item.properties['lenstype'] %}
+    <li>
+      <span style="color: rgba(0,0,0,0.8);">Lens Type:</span>
+      <span style="color: rgba(0,0,0,0.6);">
+        {% case item.properties['lenstype'] %}
+        {% when 'NP' %}
+          No Prescription
+        {% when 'SV' %}
+          Single Vision (distance)
+        {% when 'SVR' %}
+          Single Vision (reading only)
+        {% when 'BIF' %}
+          Regular Bifocals (with a line)
+        {% when 'PROG' %}
+          Progressives (no-line bifocals)
+        {% endcase %}
+      </span>
+    </li>
+  {% endif %}
+
+  {% if item.properties['nose_position'] %}
+    <li>
+      <span style="color: rgba(0,0,0,0.8);">Nose Position:</span>
+      <span style="color: rgba(0,0,0,0.6); text-transform: capitalize;">{{ item.properties['nose_position'] }}</span>
+    </li>
+  {% endif %}
+
+  {% if item.properties['prescription_type'] %}
+    {% if item.properties['prescription_type'] == 'upload' %}
+      <li style="margin-top: 1rem;">
+        <span style="color: rgba(0,0,0,0.8); font-weight: 600;">Prescription Information</span>
+        <div>
+          <a target="_blank" href="{{ item.properties['prescription_file'] }}">
+            <img src="{{ item.properties['prescription_file'] }}" style="width: 150px; margin-top: 0.5rem;" alt="Prescription Image Preview">
+          </a>
+        </div>
+      </li>
+    {% else %} 
+      <li style="margin-top: 1rem;">
+        <span style="color: rgba(0,0,0,0.8); font-weight: 600;">Prescription Information</span>
+        <div>
+          <table class="prescription_table">
+            <thead>
+              <tr class="prescription_table_row">
+                <th> </th>
+                <th>SPH</th>
+                <th>CYL</th>
+                <th>AXIS</th>
+                <th>ADD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="prescription_table_row">
+                <th>O.D.</th>
+                <td>
+                  {% if item.properties['odsph'] == '0' %}
+                    Plano
+                  {% else %}
+                    {{ item.properties['odsph'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['odcyl'] == '' %}
+                    ---
+                  {% elsif item.properties['odcyl'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['odcyl'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['odaxis'] == '' %}
+                    ---
+                  {% elsif item.properties['odaxis'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['odaxis'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['odadd'] == '' %}
+                    ---
+                  {% elsif item.properties['odadd'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['odadd'] }}
+                  {% endif %}
+                </td>
+              </tr>
+          <tr class="prescription_table_row">
+                <th>O.S.</th>
+                <td>
+                  {% if item.properties['ossph'] == '0' %}
+                    Plano
+                  {% else %}
+                    {{ item.properties['ossph'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['oscyl'] == '' %}
+                    ---
+                  {% elsif item.properties['oscyl'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['oscyl'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['osaxis'] == '' %}
+                    ---
+                  {% elsif item.properties['osaxis'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['osaxis'] }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if item.properties['osadd'] == '' %}
+                    ---
+                  {% elsif item.properties['osadd'] == '0' %}
+                    None
+                  {% else %}
+                    {{ item.properties['osadd'] }}
+                  {% endif %}
+                </td>
+              </tr>
+             <tr class="prescription_table_row">
+                <th>P.D.</th>
+                <td colspan="2" class="pd">
+                  <span>{{ item.properties['odpd'] }}</span>
+                  {% if item.properties['ospd'] != '' %}
+                    <span> / {{ item.properties['ospd'] }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+    {% endif %}
+  {% endif %}
+</ul>
+{% endunless %}

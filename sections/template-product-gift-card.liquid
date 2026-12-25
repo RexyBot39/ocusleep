@@ -1,0 +1,280 @@
+{{ 'style.css' | asset_url | stylesheet_tag }}
+{% case section.settings.image_size %}
+	{% when 'small' %}
+		{% assign product_img_block = 'col-sm-6 col-sm-4' %}
+		{% assign product_info_block = 'col-sm-6 col-sm-8' %}
+		{% assign img_size = '370x370' %}
+		{% assign thumb_size = '110x110' %}
+
+	{% when 'medium' %}
+		{% assign product_img_block = 'col-sm-6' %}
+		{% assign product_info_block = 'col-sm-6' %}
+		{% assign img_size = '570x570' %}
+		{% assign thumb_size = '98x98' %}
+
+	{% when 'full' %}
+		{% assign product_img_block = 'col-sm-6 col-md-12' %}
+		{% assign product_info_block = 'col-sm-6 col-md-12' %}
+		{% assign img_size = '1170x520' %}
+		{% assign thumb_size = '150x150' %}
+
+{% endcase %}
+
+{% if product.images.size == 0 %}
+	{% assign product_img_block = '' %}
+	{% assign product_info_block = 'col-sm-12' %}
+{% endif %}
+
+{% assign product_info_block = product_info_block | append: ' ' | append: section.settings.image_size %}
+
+<script type="application/json" id="product_json_{{ section.id }}">
+	{{ product | json }}
+</script>
+
+<script type="application/json" id="variant_weights_{{ section.id }}">
+	{% raw %}{{% endraw %}{% for variant in product.variants %}{% if forloop.last %}"{{ variant.id }}":"{{ variant.weight | weight_with_unit: variant.weight_unit }}"{% else %}"{{ variant.id }}":"{{ variant.weight | weight_with_unit: variant.weight_unit }}",{% endif %}{% endfor %}{% raw %}}{% endraw %}
+</script>
+
+<div class="container">
+	<div class="row">
+		<div class="single_product__img {{ product_img_block }}">
+			{% case product.images.size %}
+				{% when 0 %}
+
+				{% when 1 %}
+					<img src="{{ product.featured_image.src | product_img_url: img_size }}" alt="">
+
+				{% else %}
+					<div id="gallery_big-{{ section.id }}" class="gallery_big swiper-container">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide">
+								<img id="primary_img_{{ section.id }}" src="{{ product.images.first | product_img_url: img_size }}" alt="{{ product.images.first.alt }}">
+							</div>
+
+							{% for image in product.images offset:1 %}
+								<div class="swiper-slide">
+									<img src="{{ image.src | product_img_url: img_size }}" alt="">
+								</div>
+							{% endfor %}
+						</div>
+
+			        	<div id="prev_{{ section.id }}" class="swiper_btn swiper_btn__prev"></div>
+						<div id="next_{{ section.id }}" class="swiper_btn swiper_btn__next"></div>
+					</div>
+
+					<div id="gallery_thumbs-{{ section.id }}" class="gallery_thumbs gallery_thumbs__{{ section.settings.image_size }} swiper-container">
+						<div class="swiper-wrapper">
+							{% for image in product.images %}
+								<div class="swiper-slide">
+									<img src="{{ image.src | product_img_url: thumb_size }}" alt="">
+								</div>
+							{% endfor %}
+						</div>
+					</div>
+
+			{% endcase %}
+
+		</div>
+
+		<div class="single_product__info {{ product_info_block }}">
+			<h1 class="single_product__title">{{ product.title }}</h1>
+
+			<div class="product_description rte">
+				<div class="product_description__text">{{ product.description }}</div>
+			</div>
+
+			<div class="single_product__details">
+				<form action="/cart/add" method="post" enctype="multipart/form-data" data-section="{{ section.id }}">
+					
+		          <div style="margin-top: 3rem; font-size: 16px;">
+		          	  <p style="margin-bottom: 1rem;"><strong>Gift card amount:</strong></p>
+		          	  {% assign loop = 0 %}
+		              {% for variant in product.variants %}
+		              	<div class="radio custom-radio">
+			              	<label>
+			              		<input
+			              			type="radio"
+			              			name="id"
+			              			value="{{ variant.id }}"
+			              			required
+			              			{% if loop == 0 %}
+			              				checked
+			              			{% endif %}
+			              		> {{ variant.price | money }}
+			              	</label>
+		              	</div>
+						{% assign loop = loop | plus: 1 %}
+		              {% endfor %}
+		            
+		              <button
+		              	type="submit"
+		              	name="add"
+		              	class="btn btn-block add_cart_btn"
+		              	id="single_product__addtocart-{{ section.id }}"
+		              	style="margin-top: 3rem;"
+		              >
+		              	<i style="margin-right: 5%;" class="fa fa-shopping-cart"></i>Add To Cart
+		              </button>
+		          </div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col challenge-14-day">
+		<p>Enjoy our <strong>14-day Sleep Challenge Guarantee&trade;.</strong><br>If you're not satisfied, simply return for a full refund.</p>
+	</div>
+  </div>
+</div>
+
+
+<style>
+	.section_single-product .gallery_thumbs .swiper-slide {
+		width: 98px;
+		height: 98px;
+	}
+
+    .single_product__img img {
+      max-width: 100%;
+    }
+      
+	.model-images {
+		margin: 5rem 0;
+	}
+
+	.model-images > div:first-child {
+		margin-bottom: 1rem;
+	}
+
+	@media(min-width: 768px) {
+		.model-images {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		.model-images > div:first-child {
+			margin-right: 1rem;
+			margin-bottom: 0;
+		}
+		.model-images img {
+			width: 100%;
+		}
+	}
+
+	.challenge-14-day {
+		text-align: center;
+		margin: 6rem 0;
+		font-size: 18px;
+		line-height: 30px;
+		color: #3c3a82;
+	}
+</style>
+
+{% schema %}
+{
+	"name": "Product template gift",
+	"class": "section section_single-product section_product section_template__product",
+	"settings": [
+
+		// IMAGES ///////////////////////////////////////////////////////////
+		{
+			"type": "header",
+			"content": "Images"
+		},
+		{
+			"type": "select",
+			"id": "image_size",
+			"label": "Image size",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small (370x370)"
+				},
+				{
+					"value": "medium",
+					"label": "Medium (570x570)"
+				},
+				{
+					"value": "full",
+					"label": "Full-width (1170x520)"
+				}
+			],
+			"default": "medium"
+		},
+		{
+			"type": "select",
+			"id": "image_alignment",
+			"label": "Image alignment",
+			"options": [
+				{
+					"value": "top",
+					"label": "Top"
+				},
+				{
+					"value": "center",
+					"label": "Middle"
+				},
+				{
+					"value": "bottom",
+					"label": "Bottom"
+				}
+			]
+		},
+
+
+		// SETTINGS /////////////////////////////////////////////////////////
+		{
+			"type": "header",
+			"content": "Settings"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_weight",
+			"label": "Show weight"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_sku",
+			"label": "Show SKU"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_barcode",
+			"label": "Show barcode"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_collections",
+			"label": "Show collections"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_product_types",
+			"label": "Show product types"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_vendor",
+			"label": "Show vendor"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_tags",
+			"label": "Show tags"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_share_buttons",
+			"label": "Show social sharing buttons"
+		},
+		{
+			"type": "checkbox",
+			"id": "show_desc",
+			"label": "Show description"
+		}
+	]
+}
+{% endschema %}

@@ -1,0 +1,211 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    background:{{section.settings.sec_color}};
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    min-height:{{section.settings.min_height}}px;
+  }
+  .colored_sec{
+    background:{{section.settings.sec_color}};
+    color: {{section.settings.sec_text_color}};
+    border-radius:30px;
+  }
+/* .banner_image{
+  background:url('{{ section.settings.banner_image |img_url:'master' }}');
+  background-repeat:norepeat;
+  background-size:cover;
+  background-position:center;
+} */
+    @media screen and (max-width: 600px) {
+           .colored_sec{
+    border-radius:0px !important;
+  }
+    .section-{{ section.id }}-padding {
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+  @media screen and (min-width: 767px) { 
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+{%- endstyle -%}
+<section class="section-{{ section.id }}-padding {% if section.settings.banner_image %} banner_image {% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="section--{{ section.id }}">
+  <div class="container">
+    <div class="{{ section.id }} row align-items-center {% if section.settings.sec_color %} colored_sec{% endif %}">
+       {% if section.settings.mob_banner_image %}
+      <div class='col-12 col-md-6 text-center'>
+  <img src="{{ section.settings.mob_banner_image | img_url:'master' }}" class="img-fluid">
+</div>{% endif %}
+      <div class="{% if section.settings.content_alignment =="center" %}col-lg-12 col-12 pt-md-10 row justify-content-center align-items-center
+        {% elsif section.settings.content_alignment =="start" %}col-md-6 col-12 py-5 py-lg-0{% endif %}">  
+        <h1 class='fw-medium text-center text-md-start f-32' style="color:{{section.settings.sec_text_color}}"> {{ section.settings.title }}  </h1>
+    <p class='py-4' style="color:{{section.settings.sec_text_color}}">{{ section.settings.subtitle }}</p>
+                   <a href="{{ section.settings.btn_url }}" class="f-20 button{% if section.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %} {% if section.settings.Blue_button %} blue-button {% else %}white-button{% endif %}">
+                   {{ section.settings.btn_text | escape }}<span class="ps-4">{% if section.settings.Blue_button %}{% render 'button-arrow' %}{% else %}{% render 'blue-arrow' %}{% endif %}</span></a></div>
+    </div> 
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Quiz Section",
+    "settings": [
+       {
+      "type": "color",
+      "id": "sec_color",
+      "label": "Section color",
+         "default":"#fff"
+    },
+      {
+      "type": "color",
+      "id": "sec_text_color",
+      "label": "Section Text color",
+         "default":"#fff"
+    },
+  
+     {
+      "type": "text",
+      "id": "Section_id",
+      "label": "Write Section Id"
+    },
+      {
+      "type": "text",
+      "id": "title",
+      "default": "SLEEP Glasses",
+      "label": "Heading"
+    },
+      
+      {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Our Ocusleep™ shatter-proof, impact-resistant lenses are crafted to meet",
+      "label": "Sub  Heading"
+    },
+       {
+      "type": "checkbox",
+      "id": "Blue_button",
+      "label": "Blue button",
+         "default":false
+    },
+         {
+           "type": "image_picker",
+           "id": "banner_image",
+           "label": "Image background"
+         },
+      {
+           "type": "image_picker",
+           "id": "mob_banner_image",
+           "label": "mobile-banner Image background"
+         },
+     {
+      "type": "text",
+      "id": "btn_text",
+      "default": "Shop All",
+      "label": "Button Text"
+    },
+     {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+       
+       {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info"
+    },{
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "start",
+      "label": "t:sections.image-with-text.settings.desktop_content_alignment.label"
+    },
+      {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+       {
+      "type": "range",
+      "id": "min_height",
+      "min": 50,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "label": "minimum height",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+    ],
+    "presets":[
+      {
+        "name":"Quiz Section"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+  
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,288 @@
+{%- style -%}
+  .section-{{ section.id }}-padding .slick-dots li button:before{
+    color:#fff;
+  }
+  
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+.banner_title{
+  color: #343264 !important;
+}
+    @media screen and (max-width: 600px) {
+      .section-{{ section.id }}-padding .slick-next , .section-{{ section.id }}-padding .slick-prev{
+    top:60%;
+  }
+  
+    .section-{{ section.id }}-padding {
+        color: #fff !important;
+      overflow:hidden;
+      background: linear-gradient(-180deg, transparent 30%, #343264 30%);
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+    .banner_title{
+  color: #fff !important;
+}
+    }
+  @media screen and (min-width: 767px) {
+     .section-{{ section.id }}-padding .slick-next:before{
+content:url('https://cdn.shopify.com/s/files/1/0560/2233/5670/files/Arrow_2.png') !important;
+    background:transparent;
+    color:transparent;
+  }
+  .section-{{ section.id }}-padding .slick-prev:before{
+    content:url('https://cdn.shopify.com/s/files/1/0560/2233/5670/files/Arrow_3.png') !important;
+    background:transparent;
+    color:transparent;
+  }
+     .section-{{ section.id }}-padding .slick-next{
+    top:20%;
+  }
+   .section-{{ section.id }}-padding .slick-prev{
+    right:-25px;
+    bottom:20%;
+   top: auto;
+    left: auto;
+  }
+  .section-{{ section.id }}-padding .slick-dots{
+     right:-50%;
+     top:50%;
+    bottom:auto;
+    transform:rotate(90deg) translate(0 , -70%)
+  }
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+      .Product_meta-wrapper.row li{
+        list-style:none !important;
+      }
+  .mobile-banner , .mobile-banner img{
+    max-width:clamp(400px,30vw,550px);
+    width:100%;
+    object-fit:contain;
+  }
+  .col2_content{
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    max-width: 337px;
+  }
+
+  @media screen and (max-width: 768px){
+.mobile-banner , .mobile-banner img{
+    max-width:clamp(350px,20vw,550px) !important;
+    width:100%;
+    object-fit:contain;
+  }
+  }
+ @media screen and (min-width: 768px){
+/*    .section-{{ section.id }}-padding.animate_wrapper:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0%;
+    left: 0%;
+   background-image: url(https://cdn.shopify.com/s/files/1/0560/2233/5670/files/Group_476_2.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+     animation: bg_animation 12s infinite ease;
+} */
+
+    .hero-banner {
+     {% if section.settings.banner_image %} 
+        background-image: url({{ section.settings.banner_image | img_url: 'master' }});
+    background-position: top center;
+        background-color:{{section.settings.Section_bg_color}};
+    background-size: cover; 
+         min-height: clamp(500px,30vw,800px);
+    display: flex;
+    align-items: center;
+   background-repeat:no-repeat;
+       {% endif %}}
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+   background-repeat:no-repeat;
+   
+     
+}
+/*   @keyframes bg_animation{
+    0% , 100%{
+      background-size: 35% 100%;
+      
+    }
+        20%{
+      background-size: 25% 80%;
+         
+    }
+      40%{
+      background-size: 30% 100%;
+         
+    }
+     60%{
+      background-size:35% 80%;
+         
+    }
+    80%{
+      background-size: 40% 100%;
+        
+    }
+  } 
+  }
+ */
+{%- endstyle -%}
+
+<div class="hero-banner hero-banner2  pages-width position-relative" id='{{ section.settings.Section_id }}' >
+  {% render 'animate_banner' %}
+<div class="animate_wrapper w-100 h-100 section-{{ section.id }}-padding">
+  <div class="container w-100">
+    <div class="row flex-column-reverse flex-md-row position-relative py-md-5  justify-content-center align-items-center">
+      <div class="{% if section.settings.content_alignment =="center" %}col-lg-12 col-12 pt-md-10 row justify-content-center align-items-center
+        {% elsif section.settings.content_alignment =="start" %}col-md-6 col-12 py-5 py-lg-0 row justify-content-start{% endif %}">  
+        <h1 class='text-start banner_title text-uppercase fw-medium f-70'> {{ section.settings.title }}  </h1>
+       <span class="col-lg-8"> <p class='py-2'>{{ section.settings.subtitle }}</p>
+                   <a href="{{ section.settings.btn_url }}" class="button{% if section.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %} blue-button">
+                   {{ section.settings.btn_text | escape }}<span class="ps-4">{% render 'shopping-bag' %}</span></a>
+</span></div>
+       <div class='col-12 col-md-6 mobile-banner slide_banner text-center'>
+      {% for block in section.blocks %}
+      {% if block.settings.slide_image %}
+        <div class="banner_image-wrapper">
+  <img src="{{ block.settings.slide_image | img_url:"master" }}" class="img-fluid">
+        </div>
+       {% else %}
+  <img src="https://cdn.shopify.com/s/files/1/0560/2233/5670/files/Rectangle_2551_0c2f481a-a4a9-496e-b8bf-08e2f8d59193.png" class="img-fluid">
+{% endif %}
+        {% endfor %}</div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+   $(".slide_banner").slick({
+   slidesToShow: 1,
+   infinite:true,
+   slidesToScroll: 1,
+   autoplay: true,
+     arrows: true,
+        dots: true,
+   autoplaySpeed: 2000
+  });
+</script>
+{% schema %}
+  {
+    "name": "banner slider",
+    "settings": [
+      {
+      "type": "color_background",
+      "id": "Section_bg_color",
+      "label": "Section Backgroundgm Color",
+        "default":"#fff"
+    },
+      {
+      "type": "text",
+      "id": "Section_id",
+      "label": "Write Section Id"
+    },
+      {
+      "type": "text",
+      "id": "title",
+      "default": "SLEEP Glasses",
+      "label": "Heading"
+    },
+      
+      {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Our Ocusleep™ shatter-proof, impact-resistant lenses are crafted to meet",
+      "label": "Sub  Heading"
+    },
+         {
+           "type": "image_picker",
+           "id": "banner_image",
+           "label": "Image background"
+         },
+      {
+           "type": "image_picker",
+           "id": "mob_banner_image",
+           "label": "mobile-banner Image background"
+         },
+     {
+      "type": "text",
+      "id": "btn_text",
+      "default": "Shop All",
+      "label": "Button Text"
+    },
+     {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+        {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "start",
+      "label": "t:sections.image-with-text.settings.desktop_content_alignment.label"
+    },{
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+    ],
+    "blocks":[
+     { "name":"slide",
+      "type":"slide",
+      "settings":[
+        {
+           "type": "image_picker",
+           "id": "slide_image",
+           "label": "Image background"
+         }
+      ]}
+    ],
+    "presets": [
+      {
+        "name": "Banner Slider",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}
+

@@ -1,0 +1,125 @@
+<div class="hero-banner hero-banner2  pages-width position-relative" id='{{ section.settings.Section_id }}' >
+  <div class="container w-100">
+    <div class="row position-relative py-5">
+      {% if section.settings.mob_banner_image %}
+      <div class='col-12 mobile-banner text-center'>
+  <img src="{{ section.settings.mob_banner_image | img_url:'master' }}" class="img-fluid">
+</div>{% endif %}
+      <div class="{% if section.settings.content_alignment =="center" %}col-lg-12 col-12 pt-md-10 row justify-content-center align-items-center
+        {% elsif section.settings.content_alignment =="start" %}col-lg-6 col-12 row justify-content-center align-items-center py-5 py-lg-0{% endif %}">  
+        <h1 class='text-center text-blue text-uppercase fw-medium col-2 title-side'> {{ section.settings.title }}  </h1>
+       <span class=" col-10 ps-5"> <p class='py-2'>{{ section.settings.subtitle }}</p>
+                   <a href="{{ section.settings.btn_url }}" class="button{% if section.settings.button_style_secondary_1 %} button--secondary{% else %} button--primary{% endif %} blue-button">
+                   {{ section.settings.btn_text | escape }}<span class="ps-4">{% render 'shopping-bag' %}</span></a>
+</span></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Hero Banner",
+    "settings": [
+      
+      {
+      "type": "text",
+      "id": "Section_id",
+      "label": "Write Section Id"
+    },
+      {
+      "type": "text",
+      "id": "title",
+      "default": "SLEEP Glasses",
+      "label": "Heading"
+    },
+      
+      {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Our Ocusleep™ shatter-proof, impact-resistant lenses are crafted to meet",
+      "label": "Sub  Heading"
+    },
+         {
+           "type": "image_picker",
+           "id": "banner_image",
+           "label": "Image background"
+         },
+      {
+           "type": "image_picker",
+           "id": "mob_banner_image",
+           "label": "mobile-banner Image background"
+         },
+     {
+      "type": "text",
+      "id": "btn_text",
+      "default": "Shop All",
+      "label": "Button Text"
+    },
+     {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+        {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "start",
+      "label": "t:sections.image-with-text.settings.desktop_content_alignment.label"
+    }
+    ],
+    "presets": [
+      {
+        "name": "Hero Banner",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}
+
+<style>
+  
+  .col2_content{
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    max-width: 337px;
+  }
+
+  
+
+
+  @media screen and (max-width: 768px){
+
+  }
+ @media screen and (min-width: 900px){
+   .mobile-banner{
+     display:none;
+   }
+    .hero-banner {
+    background: url({{ section.settings.banner_image | img_url: 'master' }});
+    background-position: top center;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+   background-repeat:no-repeat;
+    animation: bg_animation 20s infinite ease;
+     
+}
+  
+  }
+  
+</style>

@@ -1,0 +1,122 @@
+{%- style -%}
+   
+  .section-{{ section.id }}-padding {
+        min-height:clamp(375px,35vw,550px);
+      background:#2F2949;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px; }
+@media screen and (max-width: 600px) {
+    .vid_vid_section{
+position:relative !important;
+}
+     .vid_content_section {
+      min-height: clamp(150px,30vw,500px);
+position:relative !important;
+           padding: 3em 1em 0;
+}
+    .section-{{ section.id }}-padding {
+ min-height:350px;
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }}
+  @media screen and (min-width: 769px) {
+      min-height:clamp(375px,35vw,550px);
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<section class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient position-relative" id="section--{{ section.id }}">
+  <div class="container">
+    <div class="{{ section.name }} row align-items-center">
+     <div class="col-lg-5 vid_content_section">
+       <h3 class="text-white f-50">{{ section.settings.video_title }}</h3>
+     </div>
+      <div class="col-lg-8 vid_vid_section">
+        {% render 'video-block',
+       poster_image:section.settings.poster_image
+        %}
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  
+</section>
+{% schema %}
+  {
+    "name": "Video Section",
+    "settings": [
+       {
+           "type": "image_picker",
+           "id": "sec_img",
+           "label": "Image"
+         },
+        {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Video poster Image"
+    },
+       {
+      "type": "text",
+      "id": "video_title",
+      "default": "Wear your Ocusleep™ glasses 2 hours before you go to bed.",
+      "label": "Heading"
+    },
+       {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }  ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info"
+    }, {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },  {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }  ],
+    "presets":[  { "name":"Video secion"}]  }
+{% endschema %}
+{% stylesheet %}
+{% endstylesheet %}
+{% javascript %}
+{% endjavascript %}

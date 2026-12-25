@@ -1,0 +1,128 @@
+<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  .main-banner-header {
+    {% if section.settings.banner_sec_img %}
+      background-image:URL('{{ section.settings.banner_sec_img | img_url:'master' }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat:no-repeat;
+      min-height:250px;
+      display: flex;
+      align-items: center;
+      color: #343264;
+    {% else %}
+      background-color:#343264;
+      text-align:center;
+    {% endif %}
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .main-banner-header--mobile-img {
+      background-image: url('{{ section.settings.banner_mobile_img | img_url:'master' }}');
+      background-position: left top;
+    }
+  }
+{%- endstyle -%}
+  {% if section.settings.banner %}
+    <section class="main-banner-header {% if section.settings.banner_mobile_img %}main-banner-header--mobile-img{% endif %} " id="section--{{ section.id }}">
+  <div class="container">
+    <div class="{{ section.name }} row">
+       <h1 class="py-5 f-50  {% if section.settings.banner_sec_img %}text-start text-blue {% else %}text-center text-white{% endif %}">{{ section.settings.title__heading }}</h1>
+    </div>
+  </div>
+</section>
+      {% endif %}
+      {% if section.settings.outer_content %}
+<div class="page_{{ page.handle }} page-width page-width--narrow section-{{ section.id }}-padding">
+{% if section.settings.page_title %}
+  <h1 class="main-page-title page-title h0">
+    {{ page.title | escape }}
+  </h1>
+  {% endif %}
+  <div class="rte {{ page.handle }}">
+    {{ page.content }}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+     {
+      "type": "checkbox",
+      "id": "banner",
+      "label": "Banner",
+         "default":false
+    },
+     {
+      "type": "checkbox",
+      "id": "outer_content",
+      "label": "External content",
+         "default":true
+    },
+     {
+      "type": "checkbox",
+      "id": "page_title",
+      "label": "page title",
+         "default":true
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_sec_img",
+      "label": "Banner Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_mobile_img",
+      "label": "Banner Mobile Image"
+    },
+       {
+      "type": "text",
+      "id": "title__heading",
+      "label": "Section Title",
+         "default":"Title"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

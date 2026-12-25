@@ -1,0 +1,36 @@
+<style>
+  .sticky-button-wrapper {
+    position:fixed;
+    right:-10%;
+    bottom:20%;
+    z-index:999999;
+    cursor:pointer;
+    background:#343264;
+    color:#fff;
+    transition: all 1s ease-in;
+  }
+  .sticky-button-wrapper--left {
+    left: 0;
+    right: auto;
+  }
+  @media screen and (max-width:600px){
+  .sticky-button-wrapper{
+    bottom:18%;
+  } 
+    .mob-f-12{
+      font-size:12px;
+      margin:0;
+    }
+  }
+</style>
+
+{% if page.handle != "sleep-quiz" %}
+  <div class="sticky-button-wrapper sticky-button-wrapper--left p-4 text-center">
+    <h3 class="mob-f-12 text-white">Take the 30 second sleep quiz</h3>
+    {% if quiz_link != null %}
+    <a href="{{ quiz_link }}" class="mob-f-12 fw-bold button-blue text-decoration-none text-white p-5">Take Quiz Now</a>
+    {% else %}
+      <a href="#" class="mob-f-12 button-blue text-decoration-none text-white stickey_button-quiz">Take Quiz Now</a>
+    {% endif %}
+  </div>
+{% endif %}

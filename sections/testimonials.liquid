@@ -1,0 +1,367 @@
+{{ 'https://cdn.jsdelivr.net/jquery.slick/1.4.1/slick.min.js' | script_tag }}
+{{ 'https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css' | stylesheet_tag }}
+ {%- style -%} 
+    @media screen and (max-width: 768px) {
+    .section-{{ section.id }}-padding {
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+  .testimonial img {
+    max-width: 350px;
+    width: 100%;
+    position: absolute;
+    transform: translate(-50% ,-30%);
+}
+    }
+  @media screen and (min-width: 769px) {
+    
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  .section-{{ section.id }}-padding .slick-active:not(.slick-active.slick-center){
+     opacity:.3;
+        transform: scale3d(.8, .8, .8);
+   }
+  } 
+   {% if section.settings.banner_image %}
+     .testimonial_banner_image{
+       background-image:URL('{{ section.settings.banner_image | img_url:'master' }}');
+         background-position: center !important;
+    background-repeat: no-repeat;
+    background-size: contain !important;
+     }
+     {% endif %}
+   /* width */
+.discription_testimonials::-webkit-scrollbar {
+  width: 5px;
+}
+/* Handle */
+.discription_testimonials::-webkit-scrollbar-thumb {
+  background: #343264;
+  border-radius: 10px;
+}
+   .testimonials_wrapper--inner {
+     width:100%;
+      background:#fff;
+      box-shadow:0 0 10px 0px #00000020;
+    }
+/* Slider */
+   .slick-slider .element{
+  display:inline-block;
+/*   margin:0px 10px; */
+  display:-webkit-box;
+  display:-ms-flexbox;
+  display:flex;
+  -webkit-box-pack:center;
+      -ms-flex-pack:center;
+          justify-content:center;
+  -webkit-box-align:center;
+      -ms-flex-align:center;
+          align-items:center;
+  font-size:20px;
+}
+   p.testimonials_discription{
+     line-height:1.5;
+   }
+ .section-{{ section.id }}-padding .slick-slide.slick-active.slick-center{
+         opacity:1;
+    transition: all 0.3s ease-in-out;
+   }
+   .discription_testimonials {   
+    max-height: 130px;
+     overflow-y: auto;
+}
+{%- endstyle -%}
+   <section class=" section-{{ section.id }}-padding {% if section.settings.banner_image %}testimonial_banner_image{% else %} color-{{ section.settings.color_scheme }} gradient {% endif %}" id='{{ section.settings.Section_id }}'>
+<div class="container">
+  <div class="testimonial title__wrapper text-{{ section.settings.content_alignment }} py-5 position-relative">
+  {% render "head-title",
+  title__heading:section.settings.title__heading,
+    title__disc:section.settings.title__disc
+  %}
+<!--    <img src="{{ section.settings.banner_image |img_url:'master' }}" class="img-fluid "> -->
+</div>
+ {% if section.settings.custom_testimonials %}
+   <div class="slick-slider container testimonial_wapper">
+     {% for block in section.blocks %}
+  <div class="element element-1">
+    <div class="testimonials_wrapper--inner p-5 my-2 bg-white rounded-box mx-auto  text-center border-radius-30">
+    {% if block.settings.author_img %}  <div class="author_image p-4 text-center d-none">
+      <img src="{{ block.settings.author_img | img_url:"small" }}" class="img-fluid mx-auto"></div>{% endif %}
+      <h3 class="fw-semibold">{{ block.settings.test_head }}</h3>
+      <div class="discription_testimonials">
+      <p class=" testimonials_discription f-22 text-dark">{{ block.settings.test_disc }}</p>
+    </div>
+      <div class="author_info">
+        <span class=""> {% if block.settings.stars %}
+           <img src="{{ block.settings.stars | img_url:"small" }}" class="img-fluid mx-auto py-5">
+          {% else %}
+             <img src="{{ 'stars.png' | asset_url }}">
+            {% endif %}</span>
+      <h3 class="">{{ block.settings.author_title }}</h3>
+          <p>{{ block.settings.author_designation }}</p>
+    
+        </div>
+    </div></div>
+         {% endfor %}
+      
+</div>
+   {% else %}
+  <div class="container"> {% include 'judgeme_widgets', widget_type: 'judgeme_featured_carousel', concierge_install: false %}</div>
+       {% endif %}
+</div>  
+   </section>
+
+<script>
+   $(".slick-slider").slick({
+   slidesToShow: 3,
+   infinite:true,
+    centerMode: true,
+   slidesToScroll: 1,
+   autoplay: true,
+        centerPadding: '0px',
+     arrows: false,
+        dots: false,
+   autoplaySpeed: 2000,
+        responsive: [{
+          breakpoint:900,
+          settings: {
+               centerPadding: '0px',
+            slidesToShow: 2,
+            slidesToScroll: 1
+          }
+        },
+        {
+           breakpoint: 600,
+           settings: {
+                centerPadding: '0px',
+              arrows: false,
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              centerMode: true,
+           }
+        }]
+   
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Testimonials",
+    "settings": 
+    [
+      {
+      "type": "text",
+      "id": "Section_id",
+      "label": "Write Section Id"
+    },
+      {
+      "type": "checkbox",
+      "id": "custom_testimonials",
+      "label": "Custom Testimonials",
+        "default":false
+        
+    },
+      {
+           "type": "image_picker",
+           "id": "banner_image",
+           "label": "Image background"
+         },
+          {
+      "type": "text",
+      "id": "title__heading",
+      "label": "Section Title",
+         "default":"Title"
+    },
+         {
+      "type": "textarea",
+      "id": "title__disc",
+      "label": "Section Discription",
+         "default":"Discription"
+    },
+       {
+      "type": "text",
+      "id": "slides_limit",
+      "label": "Slides To Show",
+         "default":"2"
+    },
+       {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.image-with-text.settings.desktop_content_alignment.label"
+    },
+       {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+       {
+      "type": "range",
+      "id": "rounded",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+    ],
+       "blocks": [
+       {
+      "type": "Testimonials",
+      "name": "Testimonial",
+      "settings": [
+         {
+          "type": "image_picker",
+          "id": "author_img",
+          "label": "Material Image"
+        },
+         {
+          "type": "text",
+          "id": "author_title",
+          "label": "Author Name",
+          "default":"Georgette Sparks"
+        } ,
+         {
+          "type": "text",
+          "id": "author_designation",
+          "label": "Material",
+          "default":" OS-1 Sleep Glasses "
+        } ,
+         {
+          "type": "text",
+          "id": "test_head",
+          "label": "Testimonials heading",
+          "default":"Good"
+        },
+        {
+          "type": "textarea",
+          "id": "test_disc",
+          "label": "Testimonials Info",
+          "default":"Adipisicing elit sed do eiusmodim tempor incid labore etax dolore magna aliqua enim minium quis veniam nostrud exercition ulamco consequat duis aute irure."
+        },
+        {
+          "type": "image_picker",
+          "id": "stars",
+          "label": "Author Image"
+        }
+      ]
+    }  
+    ],
+      "presets":[{
+        "name": "Testimonials"
+      }]
+  }
+{% endschema %}
+
+{% stylesheet %}
+.jdgm-carousel--done .jdgm-carousel__item-container {
+  padding-block: 3em;
+}
+.jdgm-carousel-wrapper .jdgm-carousel-item {
+  background: #fff;
+  padding: 2em 24px;
+  border-radius: 10px;
+  margin: 0.3em;
+  box-shadow: 0px 0px 10px 1px #00000040;
+}
+.testimonial_banner_image .jdgm-carousel-wrapper .jdgm-carousel__left-arrow,
+.testimonial_banner_image .jdgm-carousel-wrapper .jdgm-carousel__right-arrow {
+  margin-top: -180px;
+}
+.jdgm-carousel[data-arrows-on-sides='true']:not(.jdgm-carousel--vertical-theme) .jdgm-carousel__arrows {
+    top: -3em;
+    font-size: inherit;
+}
+
+@media only screen and (max-width: 600px) {
+  .jdgm-carousel[data-arrows-on-sides='true']:not(.jdgm-carousel--vertical-theme) .jdgm-carousel__arrows {
+    top: 0;
+  }
+  .testimonial_banner_image .jdgm-carousel-wrapper .jdgm-carousel__right-arrow,
+  .testimonial_banner_image .jdgm-carousel-wrapper .jdgm-carousel__left-arrow {
+    margin-top: -152px;
+  }
+  .jdgm-carousel--done .jdgm-carousel__item-container {
+    padding-block: 0.5em;
+  }
+  .jdgm-carousel-wrapper {
+    padding: 0 !important;
+  }
+  .jdgm-carousel-item {
+    background: #fff;
+    padding: 2em !important;
+    border-radius: 10px;
+    /* margin: 0.1em !important; */
+    margin: 0 !important;
+    box-shadow: 0px 0px 10px 1px #00000040;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+
+{% endjavascript %}

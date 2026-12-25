@@ -1,0 +1,79 @@
+{% comment %}Is this product on sale?{% endcomment %}
+{% assign on_sale = false %}
+{% if product.compare_at_price > product.price %}
+	{% assign on_sale = true %}
+{% endif %}
+
+<div class="product_item">
+	
+
+	<div class="product_img" style="overflow: hidden; border-radius: 15px;">
+		<a href="{{ product.url | within: collection }}">
+			<img
+            	class="lazy blurred blurred-rounded"
+                data-src="{{ product.featured_image.src | product_img_url: img_size }}"
+                alt="{{ product.featured_image.alt | escape }}"
+                {% if product.type != 'giftcard' %}
+                	src="data:image/jpg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/7QBeUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAACUcAVoAAxslRxwCAAACAAIcAnQAEUVTY2h1bWFubkFydCAyMDE5ADhCSU0EJQAAAAAAEMStl7xzDqmxHHGGVqPWLTz/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAANABsDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAABQYHBP/EACgQAAEDAwMDAwUAAAAAAAAAAAECAwQFBhEAEjEHIUEUYYETFSJRcf/EABYBAQEBAAAAAAAAAAAAAAAAAAIFBv/EACMRAAECBgICAwAAAAAAAAAAAAQDIQABAgURMRJxI0GhwdH/2gAMAwEAAhEDEQA/ALVdnUW5KfckqlMJhM/QWUJ3NFRcwBlQyffjwMaPWVeVfq1DrEuRCjOOQGd7ZQhSQ4rBO3Gfbx+9MFw2Vb1bnCbPhqMjIJWhwpJI7A/3HbOitEpMCjwBDp8cMs5KiMklRPJJPJ1BHCuFJtSiivjfEu9NhsRoCDrfUFSkmjhRsz62+cv9xGnuqV0pUHT9vSkkBKAwTkngD8snVQtioVusUCHU1ekYVIaCi2W1HB453cefnWWV08tWRO9UuAtKgSQlDqgkZ5wPHxppjMNRo7cdhtLbTaQhCE9gkDgaVoEPHUqmUpyl6/dNAu5gBCdMhUuE5bb428f/2Q=="
+                {% endif %}
+                {% if product.type == 'giftcard' %}
+                	src="data:image/jpg;base64,/9j/4AAQSkZJRgABAQEAAQABAAD/4QBWRXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAAITAAMAAAABAAEAAAAAAAAAAAABAAAAAQAAAAEAAAAB/9sAQwAFAwQEBAMFBAQEBQUFBgcMCAcHBwcPCwsJDBEPEhIRDxERExYcFxMUGhURERghGBodHR8fHxMXIiQiHiQcHh8e/9sAQwEFBQUHBgcOCAgOHhQRFB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4e/8AAEQgADwAaAwEiAAIRAQMRAf/EABYAAQEBAAAAAAAAAAAAAAAAAAcIBP/EACkQAAEDAwMDBAIDAAAAAAAAAAECAwUEESEABxIGEzEVIjJRFEEjYbH/xAAXAQADAQAAAAAAAAAAAAAAAAAAAgUG/8QAHxEAAQQBBQEAAAAAAAAAAAAAAQACAxESBAUhMVFh/9oADAMBAAIRAxEAPwBQ3k3JRBPzFNG0T6pJl8MJdqGf4Ekj5DPutjGL/eiyp3JdlZaDnJCLaFTDqcLqGV2Q9yA4lPK5TkWIz/V/GqO3FgmuoaGQiah3tJePtc7SHC2q2FJCwUhXmxti+gJza+GgJno3pyUHqD8kp/1J7kR3VWAsk+QED4/u+f3rV6CaAsAx5r34h7DV2tfRu69VXVdeidj0doI7jAoWyVNgY4kKPu++WPq2qqi3A9GUryQoBxlChyFjkA50D7W9ADoqOqmnK/8APqHXFhDqmkhSWuR4jkByyAklJJAVe2NPlICKVoHyEJ/zU/d5I3huArtK1tEr/9k="
+                {% endif %}
+            >
+			{% if on_sale %}<span>Sale</span>{% endif %}
+		</a>
+	</div>
+  
+  	<p class="product_name">
+		{% if template == 'index' %}
+			<a href="{{ product.url }}">{{ product.title | truncatewords:4 }}</a>
+		{% else %}
+			<a href="{{ product.url | within: collection }}">{{ product.title | truncatewords:4 }}</a>
+		{% endif %}
+	</p>
+
+	<p class="product_size">
+		{% if product.tags contains 'small' %}
+			Small/Medium
+		{% elsif product.tags contains 'medium' %}
+			Medium
+		{% elsif product.tags contains 'large' %}
+			Large
+		{% endif %}
+	</p>
+  
+  	<div>
+      <a href="{{ product.url }}" class="btn" style="margin-top: 0.75rem; padding-left: 3.5rem; padding-right: 3.5rem;">Shop Now</a>
+  	</div>
+
+	<div class="clearfix"></div>
+</div>
+
+{% comment %}
+		<p class="product_price">
+			<span class="money">{{ product.price | money }}</span>
+
+			{% if on_sale %}
+				<span class="money money_sale">{{ product.compare_at_price | money }}</span>
+			{% endif %}
+		</p>
+{% endcomment %}
+
+{% comment %}
+		<div class="product_links">
+			<form method="post" action="/cart/add">
+				{% if product.available %}
+					{% if product.variants.size == 1 %}
+						{% for variant in product.variants limit:1 %}
+							<input type="hidden" name="id" value="{{ variant.id }}" />
+							<button class="btn btn-cart" type="submit">{{ 'layout.product.add_to_cart' | t }}</button>
+						{% endfor %}
+					{% else %}
+						<a class="btn" href="{{ product.url }}">{{ 'layout.product.add_to_cart' | t }}</a>
+					{% endif %}
+				{% else %}
+					<button class="btn" disabled>{{ 'layout.product.unavailable' | t }}</button>
+				{% endif %}
+			</form>
+		</div>
+{% endcomment %}

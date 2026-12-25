@@ -1,0 +1,217 @@
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    background-color:{{section.settings.bg_color}} !important;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  .text_color{
+    color:{{section.settings.text_color}} !important;
+  }
+.content_wrapper{
+      background-image: url(//cdn.shopify.com/s/files/1/0560/2233/5670/files/Frame_1.png?v=1668755878);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  border-radius:10px 0 0 10px;
+  padding:clamp(1.5em,6vw,3em);
+}
+    @media screen and (max-width: 600px) {
+    .section-{{ section.id }}-padding {
+   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+    }
+  @media screen and (min-width: 767px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<section class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient" id="section--{{ section.id }}">
+  <div class="container">
+    <div class="{{ section.id }} row bg-white p-2 rounded ">
+      <div class="col-lg-5 col-12 p-0">
+        <div class="content_wrapper">
+         <div class="contact_us--header pb-5"> <h2 class="contact_us--title text_color f-50">{{ section.settings.title__heading }}</h2>
+          <p class="contact_us--disc text_color">{{ section.settings.title__disc }}</p>
+        </div>
+        <div class="contact_us--info py-5">
+          {% for block in section.blocks %}
+      
+              <div class="contact_info py-4 d-flex align-items-center">
+                {% if block.settings.list_img %}
+                  <img class="img-fluid" src="{{ block.settings.list_img | img_url:'master' }}">
+                  {% else %}
+                <img class="img-fluid" src="https://cdn.shopify.com/s/files/1/0560/2233/5670/files/bxs_phone-call.png">{% endif %}
+            {% assign prep_url =block.settings.link_type %}
+            {% if block.settings.show_link %}<a class="contact_link ps-4 text-decoration-none text-start text_color" href="{{ block.settings.title | prepend:prep_url  }}">{{ block.settings.title }}</a>
+              {% else %}
+              <span class="contact_link ps-4 text-decoration-none text-start text_color">{{ block.settings.title }}</span>
+              {% endif %}</div>
+            {% endfor %}
+        </div>
+          <div class="contact__social pt-6">{% render "social" %}</div>
+        </div>
+      </div>
+       <div class="col-lg-6 col-12 p-0">
+         <div class="contact_form--wrapper p-6">
+           {% render 'contact-form-fields',
+           button_text:section.settings.title__button
+           %}
+         </div>
+       </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "contact-form",
+    "settings": [
+      {
+        "type":"color",
+        "id":"bg_color",
+        "label":"Background Color",
+        "default":"#fff"
+      },
+      {
+        "type":"color",
+        "id":"text_color",
+        "label":"Text Color",
+        "default":"#fff"
+      },
+       {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info"
+    }, 
+      {
+      "type": "text",
+      "id": "title__heading",
+      "label": "Title",
+         "default":"Contact Information"
+    },
+      
+         {
+      "type": "textarea",
+      "id": "title__disc",
+      "label": "Section Discription",
+         "default":"Say something to start a live chat!"
+    },
+       {
+      "type": "text",
+      "id": "title__button",
+      "label": "Title Button",
+         "default":"Send Message"
+    },
+      {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    }
+    ],
+    "blocks":[
+      {
+      "type": "contact-info",
+      "name": "contact-info",
+      "settings": [
+        {
+           "type": "image_picker",
+           "id": "list_img",
+           "label": "Icon"
+         },
+          {
+      "type": "checkbox",
+      "id": "show_link",
+      "label": "Link",
+         "default":true
+    },
+        {
+      "type": "select",
+      "id": "link_type",
+      "options": [
+        {
+          "value": "number",
+          "label": "number"
+        },
+        {
+          "value": "mail",
+          "label": "mail"
+        },
+        {
+          "value": "url",
+          "label": "url"
+        },
+        {
+          "value": "text",
+          "label": "text"
+        }
+      ],
+      "default": "url",
+      "label": "url",
+      "info": "Select Link Type"
+    },
+        {
+      "type": "text",
+      "id": "title",
+      "label": "Title link",
+         "default":"Contact Information"
+    }
+      ]}
+    ],
+    "presets":[
+      {
+        "name":"contact-form"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

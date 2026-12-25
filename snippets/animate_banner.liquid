@@ -1,0 +1,96 @@
+<div class="blob-c">
+	<div class="shape-blob one"></div>
+	<div class="shape-blob two"></div>
+	<div class="shape-blob three"></div>
+    <div class="shape-blob four"></div>
+	</div>
+<style>
+  
+@media screen and (min-width:600px){
+.blob-c {
+	min-height: 100vh;
+	overflow: hidden;
+	position:absolute;
+	width: 70%;
+	filter: blur(45px);
+}
+
+.shape-blob {
+  display:block !important;
+	background:#42956C;
+	height: 60px;
+	width: 80px;
+	border-radius: 40% 50% 30% 40%;
+  	animation: 
+		transform 6s ease-in-out infinite both alternate,
+		movement_one 6s ease-in-out infinite both;
+	opacity:.9;
+	position: absolute;
+	left: 75%;
+	top: 40%;
+}
+.shape-blob.one{
+	background:#42956C;
+	height: 100px;
+	width: 200px;
+	left: -15%;
+	top: 70%;
+	transform: rotate(-180deg);
+	animation: transform 4s ease-in-out infinite both alternate, movement_two 8s ease-in-out infinite both;
+}
+
+.shape-blob.four{
+	background:#1E1D33;
+	height: 100px;
+	width: 80px;
+	left: 0%;
+	top: 50%;
+	transform: rotate(-180deg);
+	animation: transform 5s ease-in-out infinite both alternate, movement_two 7s ease-in-out infinite both;
+}
+
+.shape-blob.two{
+	background:#42956C;
+	height: 150px;
+	width: 150px;
+	left: 0%;
+	top: 20%;
+	transform: rotate(-180deg);
+	animation: transform 11s ease-in-out infinite both alternate, movement_two 6s ease-in-out infinite both;
+}
+
+.shape-blob.three{
+	background:#1E1D33;
+	height: 150px;
+	width: 150px;
+	left: 55%;
+	top: 70%;
+	transform: rotate(-180deg);
+	animation: transform 6s ease-in-out infinite both alternate, movement_two 8s ease-in-out infinite both;
+}
+
+@keyframes transform
+{
+    0%,
+  100% { border-radius: 33% 67% 70% 30% / 30% 40% 70% 70%; } 
+   20% { border-radius: 37% 63% 51% 49% / 37% 35% 35% 63%; } 
+   40% { border-radius: 36% 64% 64% 36% / 64% 48% 52% 26%; } 
+   60% { border-radius: 37% 63% 51% 49% / 30% 30% 70% 73%; } 
+   80% { border-radius: 40% 60% 42% 58% / 51% 51% 49% 59%; } 
+}
+
+
+@keyframes movement_one
+{
+    0%,
+  100% { transform: none; }
+   50% { transform: translate(60%, 20%) rotateY(10deg) scale(1); }
+}
+
+@keyframes movement_two
+{
+    0%,
+  500% { transform: none; }
+   50% { transform: translate(50%, 30%) rotate(-200deg) scale(1.3);}
+}}
+</style>

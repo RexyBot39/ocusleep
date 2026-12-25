@@ -1,0 +1,245 @@
+{%- style -%}
+.faq_banner_image {
+  background: #efeef3 url('{{ section.settings.faq_banner_image |img_url:'master' }}');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top;
+}
+.minus_icon-faq {
+  display: none;
+}
+.pointer {
+  cursor: pointer;
+}
+.faq_answer::-webkit-scrollbar {
+  width: 3px;
+}
+/* Handle */
+.faq_answer::-webkit-scrollbar-thumb {
+  background: #343264;
+  border-radius: 10px;
+}
+.faq_banner_image .section_heading {
+  padding: 0 15px;
+}
+.section-{{ section.id }}-padding {
+  background-color: #EDEDF2;
+  padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+}
+
+@media screen and (min-width: 768px) { 
+  .section-{{ section.id }}-padding {
+    min-height: {{section.settings.min_height}}px;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  .faq_banner_image {
+    background: url('{{ section.settings.faq_banner_image |img_url:'master' }}'), linear-gradient(0deg, rgba(239,238,243,1) 0%, rgba(239,238,243,1) 95.5%, rgba(239,238,243,0) 95.5%);
+    background-size: auto 990px;
+    background-repeat: no-repeat;
+    height: 990px;
+    background-position: 67% 0;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .faq_banner_image {
+    background-size: auto 840px;
+    height: 840px;
+    background-position: center;
+  }
+}
+{%- endstyle -%}
+<section class="section-{{ section.id }}-padding {% if section.settings.faq_banner_image %} faq_banner_image {% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="section--{{ section.id }}">
+  <div class="container">
+    {% if section.settings.faq_mob_banner_image %}
+      <div class='col-12 col-md-6 text-center d-block d-md-none'>
+        <img src="{{ section.settings.faq_mob_banner_image | img_url:'master' }}" alt="ocu-sleep" class="img-fluid">
+      </div>
+    {% endif %}
+    <div class="{{ section.id }} row justify-content-center">
+      <h2 class="section_heading f-50 text-blue">{{ section.settings.section_title }}</h2>
+      <div class="row">
+          <div class="col-12 col-md-8">
+                  {% for block in section.blocks %}
+              <div class="faq_item bg-white ms-0 py-4 my-4 rounded position-relative">
+                 <div> <div class="faq_question pointer px-4"><span class="text-decoration-none f-20 text-dark d-flex align-items-center justify-content-between">{{ block.settings.question }}<span class="icons position-relative"><span class="plus_icon-faq">{% render 'plus-icon' %}</span><span class="minus_icon-faq">{% render 'minus-icon' %}</span></span></span></div>
+                  <div class="faq_answer f-16 bg-white p-4 w-100" style="display: none;z-index:999;max-height: 180px;overflow-y: scroll;">{{ block.settings.answer }}</div></div>
+              </div>
+              {% endfor %}
+          </div>
+      </div>  
+    </div>
+  </div>
+</section>
+<style> 
+  .isOpen .faq_answer, .isOpen .minus_icon-faq {
+    display: block !important;
+}
+.faq_answer, .isOpen .plus_icon-faq {
+    display: none;
+}
+</style>
+{% javascript %}
+
+
+  
+  var cards = document.querySelectorAll('.faq_item');
+  jQuery('.faq_item:first-child').addClass('isOpen');
+[...cards].forEach((card)=>{
+  card.addEventListener( 'click', function() {
+     
+    if( !(card.classList.contains('isOpen')) ){
+      jQuery('.faq_item').removeClass('isOpen');
+      card.classList.toggle('isOpen');
+    }
+    else {
+      jQuery('.faq_item').removeClass('isOpen');
+      
+    }
+    // jQuery('.faq_item .faq_question').removeClass('isOpen');
+    // card.classList.toggle('isOpen');
+
+    
+    
+  });
+});
+
+// jQuery('.isOpen').click(function(){
+// let isTrue = jQuery('.faq_item').hasClass('isOpen');
+// if(isTrue){
+//     jQuery('.faq_item').removeClass('isOpen');
+// }
+// })
+
+  
+  
+
+  
+  
+	(function($) {
+	    // $('.faq_question span').click(function (event) {
+     //      $(this).find('.plus_icon-faq , .minus_icon-faq ').toggle();
+	    //     var item = $(event.target).closest('.faq_item')
+	    //     item.find('.faq_answer').slideToggle();
+     //      $('.faq_item').removeClass('open');
+	    //     item.toggleClass('open');
+	    //     item.find('i').toggleClass('fa-minus');
+	    // })
+
+	})(jQuery);
+{% endjavascript %}
+
+{% schema %}
+{
+	"name": "FAQ sec",
+	"class": "section faq_section_homepage",	
+	    "settings": [
+           {
+           "type": "image_picker",
+           "id": "faq_banner_image",
+           "label": "Image background"
+         },
+       {
+           "type": "image_picker",
+           "id": "faq_mob_banner_image",
+           "label": "mobile-banner Image background"
+         },
+      {
+        "type":"text",
+        "id":"section_title",
+        "label":"Title",
+        "default":"Frequently Asked Questions"
+      },
+       {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "accent-1",
+          "label": "t:sections.all.colors.accent_1.label"
+        },
+        {
+          "value": "accent-2",
+          "label": "t:sections.all.colors.accent_2.label"
+        },
+        {
+          "value": "background-1",
+          "label": "t:sections.all.colors.background_1.label"
+        },
+        {
+          "value": "background-2",
+          "label": "t:sections.all.colors.background_2.label"
+        },
+        {
+          "value": "inverse",
+          "label": "t:sections.all.colors.inverse.label"
+        }
+      ],
+      "default": "background-1",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info"
+    }, {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "min",
+      "default": 800
+    }
+    ],
+	"blocks": [
+		{
+			"type": "text",
+			"name": "Text",
+			"settings": [
+				{
+					"type": "text",
+					"id": "question",
+					"label": "Question",
+                  "default":"lorem ipsum"
+				},
+				{
+					"type": "textarea",
+					"id": "answer",
+					"label": "Answer",
+                  "default":"Lorem Ipsum is simply dummy text of the printing and typesetting industry"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "FAQ sec",
+			"category": "Text",
+			"blocks": []
+		}
+	]
+}
+{% endschema %}
