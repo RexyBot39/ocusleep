@@ -1,0 +1,43 @@
+{%- assign hero_title = section.settings.heading | default: collection.title | escape -%}
+{%- assign hero_text = section.settings.text | escape -%}
+{% render 'ocu-page-hero', title: hero_title, text: hero_text, image: section.settings.image, photo: section.settings.photo %}
+
+<div class="ocu-sec ocu-pale" style="padding-top: clamp(44px, 5vw, 80px)"><div class="ocu-in">
+  {%- if collection.description != blank -%}<div class="rte" style="max-width: 760px; margin-bottom: 48px">{{ collection.description }}</div>{%- endif -%}
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products.size == 0 -%}
+      <p class="ocu-lead">{{ 'sections.collection_template.empty' | t }}</p>
+    {%- endif -%}
+    <div class="ocu-shop">
+      {%- comment -%} Frames first, then gift cards and anything else {%- endcomment -%}
+      {%- assign sorted = collection.products | sort: 'title' -%}
+      {%- for pass in (1..2) -%}
+      {%- for product in sorted -%}
+        {%- capture fit -%}{%- render 'ocu-fact', product: product, fact: 'fit' -%}{%- endcapture -%}
+        {%- if pass == 1 and fit == blank -%}{%- continue -%}{%- endif -%}
+        {%- if pass == 2 and fit != blank -%}{%- continue -%}{%- endif -%}
+        <a class="ocu-card" href="{{ product.url | within: collection }}">
+          <div class="ocu-card__img">{%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}"{% if forloop.index > 3 %} loading="lazy"{% endif %}>{%- endif -%}</div>
+          <h2>{{ product.title | escape }}</h2>
+          {%- if fit != blank -%}<p>{{ fit }}</p><p>{% render 'ocu-fact', product: product, fact: 'shape' %}, {% render 'ocu-fact', product: product, fact: 'width' %} wide</p>{%- endif -%}
+          <p style="margin-top: 8px"><b>{% if product.available == false %}{{ 'products.product.sold_out' | t }}{% elsif product.price_varies %}From {{ product.price_min | money_without_trailing_zeros }}{% else %}{{ product.price | money_without_trailing_zeros }}{% endif %}</b></p>
+        </a>
+      {%- endfor -%}
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate, anchor: '' %}{%- endif -%}
+  {%- endpaginate -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Shop",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the collection name" },
+    { "type": "text", "id": "text", "label": "Line under the heading" },
+    { "type": "image_picker", "id": "image", "label": "Photo (leave empty for the built-in photo)" },
+    { "type": "select", "id": "photo", "label": "Built-in photo", "options": [ { "value": "none", "label": "No photo" }, { "value": "phone", "label": "Woman with phone" }, { "value": "bed", "label": "Woman in bed with laptop" } ], "default": "phone" }
+  ]
+}
+{% endschema %}

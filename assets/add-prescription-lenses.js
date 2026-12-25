@@ -122,7 +122,7 @@ const addLenses = {
       return "+ $" + addedPrice.toFixed(2).toString();
     }
 
-    return "Free!";
+    return "Included";
   },
 
   setVariant(variantName) {

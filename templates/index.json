@@ -1,1 +1,212 @@
-{"sections":{"image_banner":{"type":"image-banner","blocks":{"heading":{"type":"heading","settings":{"heading":"SLEEP Glasses","heading_size":"h0"}},"text":{"type":"text","settings":{"text":"Ocusleep™ lenses were developed by eye doctors to naturally help people fall asleep, without the need for prescription pills and over-the-counter supplements. The technology in Ocusleep™ lenses has been studied clinically and has proven highly effective in helping people fall asleep.","text_style":"body"}},"button":{"type":"buttons","settings":{"button_label_1":"Shop Now","button_link_1":"shopify:\/\/collections\/all","button_style_secondary_1":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["heading","text","button"],"settings":{"image":"shopify:\/\/shop_images\/Group_481.png","image_overlay_opacity":0,"image_height":"large","adapt_height_first_image":false,"desktop_content_position":"middle-left","show_text_box":false,"desktop_content_alignment":"left","color_scheme":"background-1","mobile_content_alignment":"center","stack_images_on_mobile":false,"show_text_below":false}},"9ab99931-a546-4195-8394-a836c5e2473a":{"type":"banner-slider","blocks":{"78ccdce9-e3ff-4194-9e4b-6c5168fe7d66":{"type":"slide","settings":{"slide_image":"shopify:\/\/shop_images\/Rectangle_2551_0c2f481a-a4a9-496e-b8bf-08e2f8d59193.png"}},"06382dd6-709e-4e39-b636-43c4fa5ea583":{"type":"slide","settings":{"slide_image":"shopify:\/\/shop_images\/Mask_group_1_1.png"}},"ee0d1ee9-f89f-40ea-b06e-81d85d91c84c":{"type":"slide","settings":{"slide_image":"shopify:\/\/shop_images\/Mask_group_2_2.png"}}},"block_order":["78ccdce9-e3ff-4194-9e4b-6c5168fe7d66","06382dd6-709e-4e39-b636-43c4fa5ea583","ee0d1ee9-f89f-40ea-b06e-81d85d91c84c"],"disabled":true,"settings":{"Section_bg_color":"#FCFCFC","Section_id":"","title":"SLEEP Glasses","subtitle":"Ocusleep™ lenses use a precision tint developed by eye doctors to naturally help people fall asleep, without the need for prescription pills and over-the- counter supplements.","banner_image":"shopify:\/\/shop_images\/Group_475_2.png","mob_banner_image":"shopify:\/\/shop_images\/Rectangle_2551_0c2f481a-a4a9-496e-b8bf-08e2f8d59193.png","btn_text":"Shop All","btn_url":"","content_alignment":"start","padding_top":60,"padding_bottom":60}},"f40a4591-a0cd-42bd-a327-a82af92e1719":{"type":"image-with-text","blocks":{"template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-0":{"type":"heading","settings":{"heading":"What is Ocusleep™?","heading_size":"h1"}},"template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-1":{"type":"text","settings":{"text":"<p>Clinically proven, highly effective orange precision tinted lenses (available with your prescription) developed by eye doctors, to help you fall asleep naturally. These lenses block harmful blue light that interfere with your ability to fall asleep.<br\/><br\/>Take the 14 days challenge! We guarantee you’ll fall asleep naturally, or your money back.<\/p>","text_style":"body"}},"template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-2":{"type":"button","settings":{"button_label":"Learn More","button_link":"shopify:\/\/pages\/the-benefits-of-ocusleep™"}}},"block_order":["template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-0","template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-1","template--15914394157238__f40a4591-a0cd-42bd-a327-a82af92e1719-16679255921d06a29b-2"],"settings":{"image":"shopify:\/\/shop_images\/Group_465_2.png","discription":false,"discription_title":"","discription_detail":"","height":"adapt","desktop_image_width":"medium","layout":"image_first","desktop_content_position":"middle","desktop_content_alignment":"left","content_layout":"no-overlap","color_scheme":"background-1","mobile_content_alignment":"left","padding_top":80,"padding_bottom":80}},"featured_collection":{"type":"featured-collection","settings":{"title":"Our products","heading_size":"h0","description":"","show_description":false,"description_style":"body","collection":"products","products_to_show":3,"columns_desktop":3,"full_width":false,"show_view_all":true,"view_all_style":"solid","enable_desktop_slider":true,"color_scheme":"background-1","image_ratio":"adapt","show_secondary_image":false,"show_vendor":false,"show_rating":false,"enable_quick_add":false,"columns_mobile":"2","swipe_on_mobile":false,"padding_top":0,"padding_bottom":80}},"b7fbb184-0158-4be9-8eea-a028a9c47255":{"type":"video-sec","settings":{"poster_image":"shopify:\/\/shop_images\/Rectangle_1660_1.png","video_title":"Wear your Ocusleep™ glasses 2 hours before you go to bed.","color_scheme":"background-1","padding_top":0,"padding_bottom":0}},"e0d4a5e3-b5a3-4681-b58d-72e535cc0862":{"type":"image-with-text","blocks":{"template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-0":{"type":"heading","settings":{"heading":"Stop Counting Sheep","heading_size":"h1"}},"template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-1":{"type":"text","settings":{"text":"<p>Simply wear your Ocusleep™ glasses 2 hours before you go to bed. The orange\/amber tinted lenses will block blue light and help your brain to release natural melatonin.<br\/><br\/>Take the 14 days challenge - We guarantee you’ll fall asleep naturally, or your money back!<\/p>","text_style":"body"}},"template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-2":{"type":"button","settings":{"button_label":"Shop Glasses","button_link":"shopify:\/\/collections\/all"}}},"block_order":["template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-0","template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-1","template--15914394157238__e0d4a5e3-b5a3-4681-b58d-72e535cc0862-1668095985072c2965-2"],"settings":{"image":"shopify:\/\/shop_images\/image_73.png","discription":false,"discription_title":"","discription_detail":"","height":"adapt","desktop_image_width":"medium","layout":"text_first","desktop_content_position":"top","desktop_content_alignment":"left","content_layout":"no-overlap","color_scheme":"background-1","mobile_content_alignment":"left","padding_top":40,"padding_bottom":40}},"7af74835-7a6c-421f-ade5-67f23591bb23":{"type":"laser-image-sec","settings":{"sec_img":"shopify:\/\/shop_images\/Group_1000001768.png","color_scheme":"background-1","padding_top":0,"padding_bottom":0}},"0265f4e5-e26b-47d5-94e3-c1bfc088ee5d":{"type":"image-text-sec","settings":{"sec_img":"shopify:\/\/shop_images\/Group_467_29a60c90-9db5-4378-8459-6616f37a7a60.png","sec_mob_img":"shopify:\/\/shop_images\/image_83.png","title__heading":"99.5% Blue Light Filter","title__disc":"Laser That Block Out Junk Light Advanced lenses reinforced with 100% UV protection.","color_scheme":"background-1","padding_top":100,"padding_bottom":100}},"de5b9570-27b7-444f-85d8-5af32be1e569":{"type":"quiz","settings":{"sec_color":"#343264","sec_text_color":"#ffffff","Section_id":"","title":"Take the 30 second sleep quiz","subtitle":"Complete our short questionnaire to determine if Ocusleep™ is the right product for you.","Blue_button":false,"mob_banner_image":"shopify:\/\/shop_images\/Group_1000001767_2.png","btn_text":"Take Quiz now","btn_url":"shopify:\/\/pages\/sleep-quiz","color_scheme":"background-1","content_alignment":"start","padding_top":0,"min_height":50,"padding_bottom":0}},"332c65f1-66bf-48f0-80a5-ce858311fbac":{"type":"testimonials","blocks":{"4a4c1fc0-14cf-4a0e-a0b7-559d881f5b55":{"type":"Testimonials","settings":{"author_title":"Shali","author_designation":"OS-2 Sleep Glasses","test_head":"Works Great!","test_disc":"I am noticing a difference after several nights. I'm addicted to looking at my phone before bed, so these REALLY help! Best I've tried.","stars":"shopify:\/\/shop_images\/star.png"}},"c07b4e09-81c8-4abb-b1df-a61a24fb97c9":{"type":"Testimonials","settings":{"author_title":"José Antonio Henriques","author_designation":"OS-2 Sleep Glasses","test_head":"Os-2","test_disc":"I did not receive my ocusleep yet. Please give me information about my ocusleep.","stars":"shopify:\/\/shop_images\/star.png"}},"90afd0c0-c679-4674-af5e-9dc7e19e8f8b":{"type":"Testimonials","settings":{"author_title":"Larynn Lehman","author_designation":"OS-1 Sleep Glasses","test_head":"Works!","test_disc":"I put these on 2 hours before bedtime and they work. I did notice when I take them off and put sleep mask on with TV on with timer, the little light that did come in through bottom of mask would then get me to alert mode and I couldnt sleep. Now I just fall asleep with them on and when I wake up in middle of the night I take them off and slide my mask down. They dont look to bad. Husband calls me Janis Joplin when I wear them lol.","stars":"shopify:\/\/shop_images\/star.png"}},"f8ddc64f-e941-4f6b-ac53-aa4bebbd27e1":{"type":"Testimonials","settings":{"author_title":"FJP820","author_designation":"OS-1 Sleep Glasses","test_head":"What sorcery is this?","test_disc":"I've worn blue light glasses before but Ocusleep is on a whole nother level! I'm literally on my phone all day &, of course, I have issues with sleep. Something that helps me to fall asleep is reading a book on my phone but being on the phone before bed causes issues with me waking up multiple times throughout the night, which leaves me feeling tired & cranky most days. When I had the opportunity to try Ocusleep through a free sample program I was super excited as these glasses are specifically made to wear before bed. I was a little nervous about the tint but after a minute (or less) I don't even notice it. I have the size small glasses & they fit me perfectly! The glasses are incredibly comfortable to wear, are lightweight but sturdy & very well made. I noticed an improvement in my quality of sleep after the second night of wearing the Ocusleep glasses. I actually fell asleep even faster than usual & I was able to stay asleep for 6 consecutive hours. A huge improvement from two to four hours of sleep & then having trouble falling back to sleep. The longer I wear these amazing blue light blocking glasses the more my sleep quality is improving. I wake up less throughout the night (no more than one time) & even sleeping straight through the night most nights. Now I wake up feeling well rested & refreshed each morning, which is a blessing! I highly recommend Ocusleep!","stars":"shopify:\/\/shop_images\/star.png"}},"6ba30371-3336-4585-8606-dffd7537bb41":{"type":"Testimonials","settings":{"author_title":"Travis Komrowski","author_designation":"OS-1 Sleep Glasses","test_head":"Good","test_disc":"Great product and over time I noticed I would fall asleep faster! The best of both worlds watching tv and not messing up your sleep cycle.","stars":"shopify:\/\/shop_images\/star.png"}},"9a4b67a3-7509-4c7c-8755-ad1c99cb1284":{"type":"Testimonials","settings":{"author_title":"Teri Mcguire","author_designation":"OS-1 Sleep Glasses","test_head":"Ocusleep","test_disc":"I tried ocusleep and it does actually help you fall asleep faster . I will wear them an hour before bed and they really do work . I will definitely recommend this product to my friends and family .","stars":"shopify:\/\/shop_images\/star.png"}},"64b2585b-2f0f-482d-9ad9-f9c331a1a05d":{"type":"Testimonials","settings":{"author_title":"Betty M Urrutia","author_designation":"OS-2 Sleep Glasses","test_head":"Incredible","test_disc":"This glasses are amazing, I know you might think it's ridiculous just like I did, but they DO WORK I've always had trouble falling asleep I don't like using sleeping pills because I feel drained the next day, but this glasses actually work, I don't even wear them for the 2 hours because they actually work fast for me, honestly I'm AMAZED, but like I said you might have to try them to believe it!","stars":"shopify:\/\/shop_images\/star.png"}},"b8e1f06e-7690-4632-85a1-f1a2af2831d9":{"type":"Testimonials","settings":{"author_title":"Nichole Parker","author_designation":"OS-2 Sleep Glasses","test_head":"Wow Im Really Surprised!","test_disc":"So I was gifted these Ocusleep Glasses for free for my honest opinion. So when I first received them I pulled them out of the box and kinda chuckled a little cause I didn't see how these would help with the blue light that comes from any type of screen. So I tested them and I was completely surprised that the worked and how well they worked. What you do is wear them 2hrs before goin to sleep while your on a screen of some sort and It deflects the blue light so you eyes are able to readjust and you can fall right to sleep. When you don't wear these it takes so much longer for your mind and body to shut down after using any screens of any sort. I even had my kids try them out and it worked on them as well. So if you go on any type of screen before bed definitely try these Ocusleep glasses today there definitely worth it.","stars":"shopify:\/\/shop_images\/star.png"}},"541f6113-1019-4d58-b8e1-189528591ed6":{"type":"Testimonials","settings":{"author_title":"Debby Scher","author_designation":"OS-2 Sleep Glasses","test_head":"Absolutely Amazed","test_disc":"I never would have believed it if I did not try it for myself. Like many others, my brain races when I am trying to fall asleep. These glasses are genius. Within less than 5 minutes from my head hitting the pillow, I am out like a light. All I recall is laying down and then waking up. I am so grateful that I was able to try these. I am a true believer now.","stars":"shopify:\/\/shop_images\/star.png"}},"3bb59041-e4a9-4518-8da0-92b5f4e96501":{"type":"Testimonials","settings":{"author_title":"Camille Mack","author_designation":"OS-2 Sleep Glasses","test_head":"Something new, but NOT blue!","test_disc":"I find that while wearing the Ocusleep glasses I felt I was more relaxed. I received this product as part of a 'free sample program', but only now am writing a review since I did not get it as soon as the shippers thought I did. I appreciate the opportunity to try something new to try to help me sleep better since I am a night owl and tend to have a different sleep time than the average person. (Nothing was mentioned in the offer that I would have to take a selfie; I don't take photos of myself.) I included a photo of the style I received. The colored lenses are not like the yellowish sunglasses I have bought in stores, AND the frames are light and comfortable.","stars":"shopify:\/\/shop_images\/star.png"}},"abb9f973-03a1-47cd-88d3-9dd5e978d1b9":{"type":"Testimonials","settings":{"author_title":"dark.glam.beauty","author_designation":"OS-2 Sleep Glasses","test_head":"THEY WORK!!","test_disc":"I'm an early bird and a night night owl so usually I get about 4-5 hours of sleep per night. I ready that clinical studies have shown that blue and green light before bed can suppress the release of your bodies own melatonin which can make is very hard to fall asleep. So when @ocusleep wanted to send me a free sample of their Ocusleep glasses in OS-2 Medium I had to try them out. They are designed to block out Blue and green lighs from your phone, TV or Laptop, I've had them for more then a few weeks now both my daughter and I have been testing them since she has a really hard time falling asleep as well we both found that they do make a difference she noticed right away after her first tries and I started to notice a different after a week of wearing them, so basically you put them 2 hours before to plan on going to sleep, you take them off and close your eyes it you should be able to fall asleep very quick but if you happen to fall asleep with them on they are made with ultra light flexible material so they don't break. I'd recommend them for anyone that can't sleep but wants to have a more steady sleep schedule","stars":"shopify:\/\/shop_images\/star.png"}},"fc03028e-b604-48b8-b6a6-e3d085c3db67":{"type":"Testimonials","settings":{"author_title":"Matthew Edmiston","author_designation":"OS-2 Sleep Glasses","test_head":"Slept like a baby on a boat in the carnival","test_disc":"I first would like to say that I received this ocusleep as a free sample. I have suffered from falling asleep since I work 3rd shift, when I started useing these glasses when I got home 3 weeks ago I was able to fall asleep in about 5 minutes from laying my bed on my pillow. My daily routine come home from work put my ocusleep glasses on make myself a nice breakfast and would be asleep within 2 hours after putting them on. I definitely will be telling my friends about this amazing product.","stars":"shopify:\/\/shop_images\/star.png"}},"d403b954-5a73-4d66-9e32-9facf10cfae8":{"type":"Testimonials","settings":{"author_title":"Erin Mihalich","author_designation":"OS-1 Sleep Glasses","test_head":"Best sleep I ever had","test_disc":"The ocusleep worked like a charm. I am so glad I received this and was able to use to get a good night’s sleep.","stars":"shopify:\/\/shop_images\/star.png"}},"8921216c-f58f-4871-b4bf-cb1bc439393b":{"type":"Testimonials","settings":{"author_title":"Cierra Gibson","author_designation":"OS-1 Sleep Glasses","test_head":"","test_disc":"OS-1 Sleep Glasses","stars":"shopify:\/\/shop_images\/star.png"}},"3952582d-e4ad-4551-8725-c38339ea9584":{"type":"Testimonials","settings":{"author_img":"shopify:\/\/shop_images\/Ellipse_10.png","author_title":"Bianca Suarez","author_designation":"OS-2 Sleep Glasses","test_head":"Good","test_disc":"Si me funcionaron","stars":"shopify:\/\/shop_images\/star.png"}}},"block_order":["4a4c1fc0-14cf-4a0e-a0b7-559d881f5b55","c07b4e09-81c8-4abb-b1df-a61a24fb97c9","90afd0c0-c679-4674-af5e-9dc7e19e8f8b","f8ddc64f-e941-4f6b-ac53-aa4bebbd27e1","6ba30371-3336-4585-8606-dffd7537bb41","9a4b67a3-7509-4c7c-8755-ad1c99cb1284","64b2585b-2f0f-482d-9ad9-f9c331a1a05d","b8e1f06e-7690-4632-85a1-f1a2af2831d9","541f6113-1019-4d58-b8e1-189528591ed6","3bb59041-e4a9-4518-8da0-92b5f4e96501","abb9f973-03a1-47cd-88d3-9dd5e978d1b9","fc03028e-b604-48b8-b6a6-e3d085c3db67","d403b954-5a73-4d66-9e32-9facf10cfae8","8921216c-f58f-4871-b4bf-cb1bc439393b","3952582d-e4ad-4551-8725-c38339ea9584"],"settings":{"Section_id":"","custom_testimonials":false,"banner_image":"shopify:\/\/shop_images\/Group_459.png","title__heading":"Our Happy Customers","title__disc":"","slides_limit":"1","content_alignment":"center","color_scheme":"background-1","rounded":20,"padding_top":80,"padding_bottom":80}},"c6d2991d-826a-4200-bbf5-a35df563389b":{"type":"faq","blocks":{"dc0c1941-601d-45a3-8901-4d15261be0a8":{"type":"text","settings":{"question":"Am I a good candidate for Ocusleep glasses™?","answer":"If you have trouble falling asleep at night, you are a good candidate to try Ocusleep glasses™.\n\nOcusleep glasses™ are clinically formulated to block all blue and certain green wavelengths from artificial light sources that are responsible for disrupting natural melatonin release before bed. If you are having trouble falling asleep at night, Ocusleep glasses™ can help improve your body's natural ability to release melatonin, as well as lower internal body temperature. This will allow you to fall asleep naturally."}},"3318e982-6074-42cd-bd4c-e1bea92a0556":{"type":"text","settings":{"question":"Why not just take a melatonin pill?","answer":"For most of us, our body creates the perfect amount of natural melatonin. There is no supplement that can replicate this source. If we take store bought melatonin, we are modifying the optimal amount our body requires. While short term usage is generally considered safe, there is question about long term safety. In addition\n\nMelatonin supplements may cause side effects including daytime sleepiness\nMelatonin supplements are known to interact with various prescription medications including certain diabetes, hypertension, contraceptive, blood thinners, and antidepressants\nMelatonin supplements should be avoided during pregnancy\nMelatonin supplement manufacturing is not regulated by the FDA and there are significant disagreements regarding recommended dosage\nThere is concern melatonin supplements may interfere with development during adolescence\nIndividuals with depression, hypertension, bleeding disorders, and seizures should exercise caution as melatonin supplements may make these conditions worse.\nThere are no studies showing the safety of longer-term use (often considered greater than one year)"}},"58753d69-bd21-41db-a18b-bc40ac61ad59":{"type":"text","settings":{"question":"How long does it take for Ocusleep glasses™ to start working?","answer":"Most people will notice the improved ability to fall asleep within one week of wearing the glasses. We offer a 14 day Sleep challenge guarantee so If you are not noticing an improvement in your ability to fall asleep within 2 weeks, you can return the Ocusleep glasses for a full refund."}},"96a2fc9e-b0b6-48db-b6dd-7f23f3adc162":{"type":"text","settings":{"question":"When do I wear the Ocusleep glasses™?","answer":"For best results, we recommend wearing the Ocusleep glasses™ at least 2 hours before your normal sleep time."}},"1d5065d3-1f1e-4232-818f-71aa3a8550e7":{"type":"text","settings":{"question":"What else can I do to help me fall asleep?","answer":"Ocusleep glasses™ are an important part of your overall sleep hygiene. Other easy steps you can take to help fall asleep are:\n\nAvoid caffeine after 2:30 in the afternoon\nStick with a consistent sleep schedule\nMake sure to start the day right with exposure to natural sunlight. This will kickstart your body in the morning.\nLimit exercise before bed\nCreate a comfortable sleep environment-room temperature of around 65 F, low lighting, minimal distractions\nTry listening to soothing music, such as binaural beats which have been shown to help with sleep\nSleep Hygiene is a hot topic in the medical community. There are many factors that may contribute to difficulties falling asleep. We always recommend that anyone who continues to have sleeping difficulty should consult with a medical professional to rule out other causes"}}},"block_order":["dc0c1941-601d-45a3-8901-4d15261be0a8","3318e982-6074-42cd-bd4c-e1bea92a0556","58753d69-bd21-41db-a18b-bc40ac61ad59","96a2fc9e-b0b6-48db-b6dd-7f23f3adc162","1d5065d3-1f1e-4232-818f-71aa3a8550e7"],"settings":{"faq_banner_image":"shopify:\/\/shop_images\/Group_1000001767_1.png","faq_mob_banner_image":"shopify:\/\/shop_images\/os-2_2_2_1_1.png","section_title":"Frequently Asked Questions","color_scheme":"accent-1","padding_top":110,"padding_bottom":110,"min_height":800}},"multicolumn":{"type":"multicolumn","blocks":{"column1":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/image_15_3_22a19208-f239-44d8-847b-d4fe1ef63cae.png","title":"","text":"<p><em>While light of any kind can suppress the secretion of melatonin, blue light at night does so more powerfully.<br\/>Harvard researchers and their colleagues conducted an experiment comparing the effects of 6.5 hours of exposure to blue light to exposure to green light of comparable brightness. The blue light suppressed melatonin for about twice as long as the green light and shifted circadian rhythms by twice as much (3 hours vs. 1.5 hours).<\/em><\/p>","link_label":"","link":""}},"column2":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Mask_group-1.png","title":"","text":"<p><em>Notably, those wearing the glasses produced the same amount of melatonin as those exposed to dim light.<br\/>The glasses largely canceled out the melatonin-suppressing effect of the bright light.<br\/>Likewise, blue-light-blocking glasses have been shown to spur major improvements in sleep and mental performance. These glasses have also been found to greatly improve sleep in shift workers when worn before bedtime.<\/em><\/p>","link_label":"","link":""}},"column3":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Mask_group-2.png","title":"","text":"<p><em>An earlier study of 20 adults ages 18 to 68 found that those who wore amber-tinted glasses for three hours before bed improved their sleep quality considerably relative to a control group that wore yellow-tinted lenses, which blocked only ultraviolet light.<\/em><\/p>","link_label":"","link":""}}},"block_order":["column1","column2","column3"],"settings":{"title":"Ocusleep Research™","heading_size":"h1","image_width":"full","image_ratio":"adapt","columns_desktop":3,"column_alignment":"center","background_style":"none","button_label":"","button_link":"","color_scheme":"background-1","columns_mobile":"1","swipe_on_mobile":false,"padding_top":80,"padding_bottom":80}}},"order":["image_banner","9ab99931-a546-4195-8394-a836c5e2473a","f40a4591-a0cd-42bd-a327-a82af92e1719","featured_collection","b7fbb184-0158-4be9-8eea-a028a9c47255","e0d4a5e3-b5a3-4681-b58d-72e535cc0862","7af74835-7a6c-421f-ade5-67f23591bb23","0265f4e5-e26b-47d5-94e3-c1bfc088ee5d","de5b9570-27b7-444f-85d8-5af32be1e569","332c65f1-66bf-48f0-80a5-ce858311fbac","c6d2991d-826a-4200-bbf5-a35df563389b","multicolumn"]}
+{
+  "sections": {
+    "hero": {
+      "type": "ocu-hero",
+      "settings": {
+        "link": "shopify://collections/products"
+      }
+    },
+    "evening": {
+      "type": "ocu-evening",
+      "settings": {},
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "time": "8 pm",
+            "text": "Put your glasses on. Watch, scroll or read as you normally would."
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "time": "9 pm",
+            "text": "The lenses keep blocking blue light, from every screen and every lamp."
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "time": "10 pm",
+            "text": "Lights out. Take them off, or drift off with them on. The frame flexes."
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3"
+      ]
+    },
+    "sizes": {
+      "type": "ocu-sizes",
+      "settings": {
+        "collection": "products"
+      }
+    },
+    "light": {
+      "type": "ocu-light",
+      "settings": {
+        "tone": "ocu-dusk"
+      }
+    },
+    "reviews": {
+      "type": "ocu-reviews",
+      "settings": {
+        "tone": "ocu-night",
+        "link": "shopify://products/os-2"
+      },
+      "blocks": {
+        "quote1": {
+          "type": "quote",
+          "settings": {
+            "quote": "The best of both worlds watching tv and not messing up your sleep cycle.",
+            "name": "Travis K."
+          }
+        },
+        "quote2": {
+          "type": "quote",
+          "settings": {
+            "quote": "I'm addicted to looking at my phone before bed, so these REALLY help!",
+            "name": "Shali"
+          }
+        },
+        "quote3": {
+          "type": "quote",
+          "settings": {
+            "quote": "Husband calls me Janis Joplin when I wear them lol.",
+            "name": "Larynn L."
+          }
+        }
+      },
+      "block_order": [
+        "quote1",
+        "quote2",
+        "quote3"
+      ]
+    },
+    "faq": {
+      "type": "ocu-faq",
+      "settings": {},
+      "blocks": {
+        "question1": {
+          "type": "question",
+          "settings": {
+            "question": "Am I a good candidate for Ocusleep glasses™?",
+            "answer": "If you have trouble falling asleep at night, you are a good candidate to try Ocusleep glasses™.\n\nOcusleep glasses™ are clinically formulated to block all blue and certain green wavelengths from artificial light sources that are responsible for disrupting natural melatonin release before bed. If you are having trouble falling asleep at night, Ocusleep glasses™ can help improve your body's natural ability to release melatonin, as well as lower internal body temperature. This will allow you to fall asleep naturally."
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "question": "Why not just take a melatonin pill?",
+            "answer": "For most of us, our body creates the perfect amount of natural melatonin. There is no supplement that can replicate this source. If we take store bought melatonin, we are modifying the optimal amount our body requires. While short term usage is generally considered safe, there is question about long term safety. In addition\n\nMelatonin supplements may cause side effects including daytime sleepiness\nMelatonin supplements are known to interact with various prescription medications including certain diabetes, hypertension, contraceptive, blood thinners, and antidepressants\nMelatonin supplements should be avoided during pregnancy\nMelatonin supplement manufacturing is not regulated by the FDA and there are significant disagreements regarding recommended dosage\nThere is concern melatonin supplements may interfere with development during adolescence\nIndividuals with depression, hypertension, bleeding disorders, and seizures should exercise caution as melatonin supplements may make these conditions worse.\nThere are no studies showing the safety of longer-term use (often considered greater than one year)"
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take for Ocusleep glasses™ to start working?",
+            "answer": "Most people will notice the improved ability to fall asleep within one week of wearing the glasses. We offer a 14 day Sleep challenge guarantee so If you are not noticing an improvement in your ability to fall asleep within 2 weeks, you can return the Ocusleep glasses for a full refund."
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "question": "When do I wear the Ocusleep glasses™?",
+            "answer": "For best results, we recommend wearing the Ocusleep glasses™ at least 2 hours before your normal sleep time."
+          }
+        },
+        "question5": {
+          "type": "question",
+          "settings": {
+            "question": "What else can I do to help me fall asleep?",
+            "answer": "Ocusleep glasses™ are an important part of your overall sleep hygiene. Other easy steps you can take to help fall asleep are:\n\nAvoid caffeine after 2:30 in the afternoon\nStick with a consistent sleep schedule\nMake sure to start the day right with exposure to natural sunlight. This will kickstart your body in the morning.\nLimit exercise before bed\nCreate a comfortable sleep environment-room temperature of around 65 F, low lighting, minimal distractions\nTry listening to soothing music, such as binaural beats which have been shown to help with sleep\nSleep Hygiene is a hot topic in the medical community. There are many factors that may contribute to difficulties falling asleep. We always recommend that anyone who continues to have sleeping difficulty should consult with a medical professional to rule out other causes"
+          }
+        }
+      },
+      "block_order": [
+        "question1",
+        "question2",
+        "question3",
+        "question4",
+        "question5"
+      ]
+    },
+    "research": {
+      "type": "ocu-research",
+      "settings": {},
+      "blocks": {
+        "study1": {
+          "type": "study",
+          "settings": {
+            "text": "Harvard researchers compared 6.5 hours of blue light with green light of similar brightness. Blue light suppressed melatonin for about twice as long and shifted the body clock by twice as much (3 hours vs. 1.5 hours)."
+          }
+        },
+        "study2": {
+          "type": "study",
+          "settings": {
+            "text": "Adults who wore amber-tinted glasses for three hours before bed improved their sleep quality considerably, compared with a group who wore yellow-tinted lenses that blocked only ultraviolet light.",
+            "source": "Burkhart and Phelps, Chronobiology International, 2009",
+            "link": "https://doi.org/10.3109/07420520903523719"
+          }
+        },
+        "study3": {
+          "type": "study",
+          "settings": {
+            "text": "A randomized controlled trial tested blocking blue light at night for people with insomnia.",
+            "source": "Shechter and colleagues, Journal of Psychiatric Research, 2018",
+            "link": "https://doi.org/10.1016/j.jpsychires.2017.10.015"
+          }
+        }
+      },
+      "block_order": [
+        "study1",
+        "study2",
+        "study3"
+      ]
+    },
+    "quiz": {
+      "type": "ocu-split",
+      "settings": {
+        "tone": "ocu-dusk",
+        "heading": "Not sure? Take the 30-second sleep quiz",
+        "text": "<p>A few short questions to help you decide if Ocusleep is right for you.</p>",
+        "button": "Take the quiz",
+        "link": "shopify://pages/sleep-quiz",
+        "photo": "man-blue",
+        "alt": "Man in a blue shirt wearing Ocusleep glasses",
+        "flip": true,
+        "shape": "1 / 1"
+      }
+    },
+    "nights": {
+      "type": "ocu-split",
+      "settings": {
+        "link": "shopify://collections/products",
+        "photo": "man-cream",
+        "shape": "1 / 1",
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+      }
+    },
+    "video": {
+      "type": "ocu-video",
+      "settings": {
+        "heading": "How Ocusleep works",
+        "poster": "shopify://shop_images/Rectangle_1660_1.png"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "evening",
+    "video",
+    "sizes",
+    "light",
+    "reviews",
+    "quiz",
+    "faq",
+    "research",
+    "nights"
+  ]
+}

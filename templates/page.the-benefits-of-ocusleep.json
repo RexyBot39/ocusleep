@@ -1,1 +1,29 @@
-{"sections":{"main":{"type":"main-page","settings":{"banner":true,"outer_content":true,"page_title":true,"banner_sec_img":"shopify:\/\/shop_images\/Rectangle_3_4.png","banner_mobile_img":"shopify:\/\/shop_images\/benefits-banner-tablet.png","title__heading":"Benefits","padding_top":28,"padding_bottom":60}}},"order":["main"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "banner": true,
+        "outer_content": true,
+        "page_title": true,
+        "title__heading": "Benefits of Ocusleep",
+        "padding_top": 28,
+        "padding_bottom": 60,
+        "hero_photo": "phone"
+      }
+    },
+    "nights": {
+      "type": "ocu-split",
+      "settings": {
+        "link": "shopify://collections/products",
+        "photo": "man-cream",
+        "shape": "1 / 1",
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "nights"
+  ]
+}

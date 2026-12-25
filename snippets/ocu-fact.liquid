@@ -1,0 +1,40 @@
+{%- comment -%}
+  One fact about a frame, chosen by the product tag (small, medium or large).
+  Accepts: product, fact: 'fit', 'shape', 'size' or 'width'. Prints nothing for other products.
+{%- endcomment -%}
+{%- liquid
+  if product.tags contains 'small'
+    case fact
+      when 'fit'
+        echo 'Small to medium faces'
+      when 'shape'
+        echo 'Round'
+      when 'size'
+        echo '44-18-145'
+      when 'width'
+        echo '136 mm'
+    endcase
+  elsif product.tags contains 'medium'
+    case fact
+      when 'fit'
+        echo 'Medium to large faces'
+      when 'shape'
+        echo 'Soft rectangle'
+      when 'size'
+        echo '54-17-145'
+      when 'width'
+        echo '141 mm'
+    endcase
+  elsif product.tags contains 'large'
+    case fact
+      when 'fit'
+        echo 'Large to extra-large faces'
+      when 'shape'
+        echo 'Square'
+      when 'size'
+        echo '55-19-165'
+      when 'width'
+        echo '146 mm'
+    endcase
+  endif
+-%}

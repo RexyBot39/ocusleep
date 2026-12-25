@@ -1,0 +1,8 @@
+{%- comment -%} Live Judge.me rating, with the editor text as a fallback. {%- endcomment -%}
+{%- assign jm_score = shop.metafields.judgeme.all_reviews_rating | plus: 0 -%}
+{%- assign jm_count = shop.metafields.judgeme.all_reviews_count | plus: 0 -%}
+{%- if jm_score > 0 and jm_count > 0 -%}
+  <p class="ocu-score">{{ jm_score | round: 1 }} out of 5</p><p class="ocu-lead">from {{ jm_count }} reviews</p>
+{%- else -%}
+  <p class="ocu-score">{{ score }}</p><p class="ocu-lead">{{ count }}</p>
+{%- endif -%}

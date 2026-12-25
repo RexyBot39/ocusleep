@@ -1,14 +1,14 @@
 :root {
-  --oswald-font:'Oswald', sans-serif;
-  --text-font:'Work Sans', sans-serif;
-  --primary-color: #343264;
-  --dark-color: #404040;
+  --oswald-font:'Newsreader', Georgia, serif;
+  --text-font:'Instrument Sans', sans-serif;
+  --primary-color: #0C1328;
+  --dark-color: #0C1328;
     --light-text: #292929;
   --light-bg: #292929;
   --footer-bg: #2F294910;
 }
 .bg-main{
-  background:#343264;
+  background:#0C1328;
 }
 .bg-transparent{
   background:#ffffff00 !important;
@@ -30,7 +30,7 @@ a.button:hover{
   font-family:'JudgemeStar' !important;
 }
 .text-blue{
-  color:#343264 !important;
+  color:#0C1328 !important;
 }
 body{
   line-height: 1.3;
@@ -38,7 +38,6 @@ body{
   color: var(--dark-color);
 }
 h1, h2, h3, h4, h5, h6{
-  text-transform:uppercase;
   font-family:var(--oswald-font) !important;
   line-height: 1.1; 
 }
@@ -140,7 +139,7 @@ label {
 }
 /* header */
 .list-menu__item{
-  font-family: 'Work Sans';
+  font-family: 'Instrument Sans';
     font-weight: 500;
 }
 h2.banner__heading {
@@ -151,7 +150,7 @@ h2.banner__heading {
 }
 /* =========/custom css styling================/ */
 .blue-button {
-    background: #343264!important;
+    background: #0C1328!important;
     color: #fff!important;
     padding: 10px 30px;
     border-radius: 5px;
@@ -160,17 +159,17 @@ h2.banner__heading {
     box-shadow: 0 0 10px #00000030;
 }
 .white-button {
-    color: #343264!important;
+    color: #0C1328!important;
     background: #fff!important;
     padding: 8px 30px;
-    font-family: 'Work Sans';
+    font-family: 'Instrument Sans';
     border-radius: 5px;
     font-size: clamp(14px,1.3vw,20px);
     text-decoration: none;
     box-shadow: 0 0 10px #00000030;
 }
 .image-with-text__heading{
-  color:#343264 !important;
+  color:#0C1328 !important;
   font-size: clamp(24px, 3.3vw , 50px) !important;
 }
 .title-side{
@@ -185,7 +184,7 @@ h2.banner__heading {
 .card__heading{
    font-size: clamp(12px,1.8vw,24px)!important;
   font-weight:600 !important;
-  color:#343264 !important;
+  color:#0C1328 !important;
 }
 .price span{
   font-size:clamp(14px,1.2vw,18px)!important;
@@ -194,13 +193,13 @@ h2.banner__heading {
   object-fit:contain !important;
 }
 .card__heading a:hover{
- color:#343264; 
+ color:#0C1328; 
 }
 .general_product--template .product__title h1{
-color:#343264;  
+color:#0C1328;  
 }
 .general_product--template  .price__regular .price-item--regular{
-color:#343264;  
+color:#0C1328;  
       font-size: clamp(14px,1.2vw,18px) !important;
     font-weight: 500;
 }
@@ -250,7 +249,7 @@ color:#343264;
 .button.product-form__submit.button.button--full-width.button--secondary{
   float: right;
     max-width: 60%;
-  background: #343264;
+  background: #0C1328;
 border-radius: 6px;
   color:#fff;
 }}
@@ -276,11 +275,8 @@ border-radius: 6px;
   color:#5C5C5C !important;
 }
 .footer a.link.link--text.list-menu__item.list-menu__item--link {
-    font-family: 'Work Sans';
+    font-family: 'Instrument Sans';
     font-size: clamp(12px,1.5vw,16px);
-}
-footer p , footer span , footer a ,footer h2{
-  color: var(--dark-color) !important;
 }
 footer h2{
     font-size: clamp(16px, 2.2vw , 20px) !important;
@@ -309,7 +305,7 @@ footer h2{
     object-fit: contain !important;
 }
 .article-template .article-template__title{
-  color:#343264;
+  color:#0C1328;
 }
 /* ============contact-form=============*/
 .contact_form--wrapper .field__input{
@@ -318,7 +314,7 @@ border-bottom: 1px solid #8D8D8D;
   color:#000000;
       padding: 0 !important;
    font-size: 14px !important;
-    font-family: 'Work Sans';
+    font-family: 'Instrument Sans';
     font-weight: 500;
 }
 
@@ -329,13 +325,13 @@ border-bottom: 1px solid #8D8D8D;
   left:0;
   color: #8D8D8D !important;
     font-size: 14px !important;
-    font-family: 'Work Sans';
+    font-family: 'Instrument Sans';
     font-weight: 500;
 }
 .contact_form--wrapper .field__label{
  color: #8D8D8D !important;
     font-size: 14px !important;
-    font-family: 'Work Sans';
+    font-family: 'Instrument Sans';
     font-weight: 500;
 }
 /* =============cart============ */

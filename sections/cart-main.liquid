@@ -1,213 +1,53 @@
-{% render 'cart-style' %}
-<div class="template_cart section-{{ section.id }}-padding ">
-	<div class="container">
-      <h1 class="text-blue text-center f-50 h1" style="text-align: center; margin-bottom: 3rem;">Your Shopping Cart</span></h1>
+<div class="ocu-hero ocu-hero--short"><div class="ocu-in"><h1>Your cart</h1></div></div>
+<div class="template_cart ocu-cart ocu-sec ocu-pale" style="padding-top: clamp(32px, 4vw, 64px)"><div class="ocu-in">
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart">
+      {%- for item in cart.items -%}
+        <div class="ocu-cart__line" id="CartItem-{{ item.index | plus: 1 }}">
+          <a class="ocu-cart__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image -%}<img src="{{ item.image | image_url: width: 500 }}" alt="" width="300" height="{{ 300 | divided_by: item.image.aspect_ratio | ceil }}">{%- endif -%}</a>
+          <div>
+            <h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>
+            {% render 'prescription-table', item: item %}
+            {%- if item.product.type == 'giftcard' -%}<p style="margin: 0">{{ item.variant.title | escape }}</p>{%- endif -%}
+          </div>
+          <div class="ocu-cart__end">
+            <span class="ocu-cart__sum"><span class="bcpo-cart-item-price" data-key="{{ item.key }}">
+              {%- if item.original_line_price != item.final_line_price -%}<s style="font-size: .7em">{{ item.original_line_price | money }}</s> {% endif -%}
+              {{ item.final_line_price | money }}</span></span>
+            <quantity-input class="quantity">
+              <button class="quantity__button no-js-hidden" name="minus" type="button" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">&minus;</button>
+              <input class="quantity__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}" id="Quantity-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}">
+              <button class="quantity__button no-js-hidden" name="plus" type="button" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">+</button>
+            </quantity-input>
+            <div>
+              <button type="submit" name="update" class="ocu-linkbtn">Update</button>
+              &nbsp;&nbsp;<a class="ocu-linkbtn cart_item__remove" href="/cart/change?line={{ forloop.index }}&amp;quantity=0" aria-label="Remove {{ item.product.title | escape }}">Remove</a>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
 
-		    {% if cart.item_count > 0 %}
-		    	<form action="/cart" method="post" novalidate class="cart">
-              {% if additional_checkout_buttons %}
-							  <div class="checkout_with d-md-flex justify-content-between">
-                  <div class="lable_checkout_cart">CHECKOUT WITH:</div>
-                  {%- if additional_checkout_buttons -%}
-                    <div class="cart__dynamic-checkout-buttons additional-checkout-buttons additional-checkout-buttons--vertical">
-                      {{ content_for_additional_checkout_buttons }}
-                    </div>
-                  {% endif %}
-								</div>
-              {% endif %}
-            <table class="table cart_items">
-              <thead>
-                <tr>
-                  <th class="column_product" colspan="2">Product:</th>
-                  <th class="column_price">Price:</th>
-                  <th class="column_quantity">Quantity:</th>
-                  <th class="column_total text-md-end">	Total:</th>
-                  <td class="column_total"></td>
-                </tr>
-              </thead>
-              <tbody>
-                {%- for item in cart.items -%}
-                  <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
-                    <td class="cart-item__media column_product_img">
-                      {% if item.image %}
-                        {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
-                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
-                          <div class="cart-item__image-container gradient global-media-settings">
-                            <img src="{{ item.image | image_url: width: 600 }}"
-                              class="cart-item__image"
-                              alt="{{ item.image.alt | escape }}"
-                              loading="lazy"
-                              width="300"
-                              height="{{ 300 | divided_by: item.image.aspect_ratio | ceil }}"
-                            >
-                          </div>
-                      {% endif %}
-                    </td>
+      <div class="ocu-cart__foot">
+        <label class="ocu-field" for="cart_note"><span>Add a note to your order</span><textarea class="ocu-area" name="note" id="cart_note" rows="4">{{ cart.note }}</textarea></label>
+        <div>
+          {%- if cart.total_discounts > 0 -%}<p class="ocu-cart__total" style="font-size: 17px"><span>Savings</span><b>{{ cart.total_discounts | money }}</b></p>{%- endif -%}
+          <p class="ocu-cart__total"><span>Total</span><span>{{ cart.total_price | money }}</span></p>
+          <p style="margin: 0">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+          <div class="ocu-cart__acts">
+            <button type="submit" name="checkout" class="ocu-btn">Check out</button>
+            <a class="ocu-btn ocu-btn--line" href="/collections/products">Keep shopping</a>
+            {%- if additional_checkout_buttons -%}<div class="cart__dynamic-checkout-buttons additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+          </div>
+        </div>
+      </div>
+    </form>
+  {%- else -%}
+    <p class="ocu-lead">{{ 'sections.cart.empty' | t }}</p>
+    <a class="ocu-btn" style="margin-top: 24px" href="/collections/products">Shop sleep glasses</a>
+  {%- endif -%}
+  <div id="cart-errors"></div>
+</div></div>
 
-                    <td class="column_product_info">
-                      <p class="cart_item__name product_name desktop_title">
-                        <a href="{{ item.url }}">{{ item.product.title }}</a>
-                      </p>
-
-                      {% render 'prescription-table', item: item %}
-                    </td>
-
-                    <td class="column_price">
-                      <span class="money"><span class="bcpo-cart-item-price" data-key="{{item.key}}">{{ item.price | money }}</span></span>
-                    </td>
-                      
-                    {%- if item.variant.available and item.unit_price_measurement -%}
-                      <div class="unit-price caption">
-                        <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-                        {{ item.variant.unit_price | money }}
-                        <span aria-hidden="true">/</span>
-                        <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
-                        {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
-                          {{- item.variant.unit_price_measurement.reference_value -}}
-                        {%- endif -%}
-                        {{ item.variant.unit_price_measurement.reference_unit }}
-                      </div>
-                    {%- endif -%}
-
-                    <td class="cart-item__quantity">
-                      <div class="cart-item__quantity-wrapper">
-                        <label class="visually-hidden" for="Quantity-{{ item.index | plus: 1 }}">
-                          {{ 'products.product.quantity.label' | t }}
-                        </label>
-                        <quantity-input class="quantity">
-                          <button class="quantity__button no-js-hidden" name="minus" type="button">
-                            <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}</span>
-                            <i class="fa fa-minus"></i>
-                          </button>
-                          <span class="d-flex"> <input class="quantity__input"
-                            type="number"
-                            name="updates[]"
-                            value="{{ item.quantity }}"
-                            min="0"
-                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
-                            id="Quantity-{{ item.index | plus: 1 }}"
-                            data-index="{{ item.index | plus: 1 }}"
-                          >
-                          <input class="quantity__input"
-                            type="text"
-                            name="Suffex"
-                            value="Items"
-                          ></span>
-                          <button class="quantity__button no-js-hidden" name="plus" type="button">
-                            <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}</span>
-                            <i class="fa fa-plus"></i>
-                          </button>
-                        </quantity-input>
-                      </div>
-
-                      <div class="quantity_box text-center"><button type="submit" name="update" class="btn btn-outline-primary">Update</button></div>
-                      <div class="cart-item__error" id="Line-item-error-{{ item.index | plus: 1 }}" role="alert">
-                        <small class="cart-item__error-text"></small>
-                        <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-error" viewBox="0 0 13 13">
-                          <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
-                          <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
-                          <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
-                          <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7">
-                        </svg>
-                      </div>
-                    </td>
-
-                    <td class="cart-item__totals right small-hide">
-                      <div class="loading-overlay hidden">
-                        <div class="loading-overlay__spinner">
-                          <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
-                            <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-                          </svg>
-                        </div>
-                      </div>
-
-                      <div class="cart-item__price-wrapper">
-                        {%- if item.original_line_price != item.final_line_price -%}
-                          <dl class="cart-item__discounted-prices">
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.regular_price' | t }}
-                            </dt>
-                            <dd>
-                              <s class="cart-item__old-price price price--end">
-                                {{ item.original_line_price | money }}
-                              </s>
-                            </dd>
-                            <dt class="visually-hidden">
-                              {{ 'products.product.price.sale_price' | t }}
-                            </dt>
-                            <dd class="price price--end">
-                              {{ item.final_line_price | money }}
-                            </dd>
-                          </dl>
-                        {%- else -%}
-                          <span class="price price--end">
-                            {{ item.original_line_price | money }}
-                          </span>
-                        {%- endif -%}
-
-                        {%- if item.variant.available and item.unit_price_measurement -%}
-                          <div class="unit-price caption">
-                            <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-                            {{ item.variant.unit_price | money }}
-                            <span aria-hidden="true">/</span>
-                            <span class="visually-hidden">&nbsp;{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
-                            {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
-                              {{- item.variant.unit_price_measurement.reference_value -}}
-                            {%- endif -%}
-                            {{ item.variant.unit_price_measurement.reference_unit }}
-                          </div>
-                        {%- endif -%}
-                      </div>
-                    </td>
-
-                    <td class="column_total column_remove">
-                      <a class="cart_item__remove" href="/cart/change?line={{ forloop.index }}&amp;quantity=0" style="padding: 10px; font-size: 1.5em;" aria-label="Remove Item">
-                          <i class="fa fa-times"></i>
-                      </a>
-                    </td>
-                  </tr>
-                {%- endfor -%}
-
-                <tr class="cart-item" style="background:#eee;">
-                  <td colspan="4" class="total-text" style="padding: clamp(10px,2vw,30px); font-size: 16px; font-weight: 600;">
-                    
-                  </td>
-                  <td colspan="2" class="total-price" style="padding: 15px; font-size: 21px; color: {{ settings.color_primary_dark }}">
-                    <span style="padding: clamp(10px,2vw,30px); font-size: 16px; font-weight: 600;"> Total price:</span>{{ cart.total_price | money }}
-                  </td>
-                </tr>
-
-                <tr>
-                  <td colspan="6">
-                    <label for="cart_note">Add a note to your order</label>
-                    <textarea name="note" id="cart_note" placeholder="Leave a messsage">{{ cart.note }}</textarea>
-                  </td>
-                </tr>
-
-                {% if cart.total_discounts > 0 %}
-                  <tr>
-                    <td colspan="6">
-                      {{ 'cart.general.savings' | t }}
-                      <span class="cart__savings-amount">{{ cart.total_discounts | money }}</span>
-                    </td>
-                  </tr>
-                {% endif %}
-
-                <tr>
-                  <td colspan="6" class="cart_btn">
-                    <a class="btn btn_alt" href="/collections/all">Continue shopping</a>
-                    <button type="submit" name="checkout" class="btn ">Proceed to checkout</button>
-                    <div class="clearfix"></div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </form>
-		    {% endif %}
-			  <div id="cart-errors"></div>
-	</div>
-</div>
-<!-- bcpo done -->
 {% schema %}
   {
     "name": "Cart-main",
@@ -238,9 +78,3 @@
     ]
   }
 {% endschema %}
-
-{% stylesheet %}
-{% endstylesheet %}
-
-{% javascript %}
-{% endjavascript %}

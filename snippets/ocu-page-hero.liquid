@@ -1,0 +1,28 @@
+{% comment %}
+  Dark title band used at the top of every inner page.
+  Accepts:
+  - title: {String}
+  - text: {String} optional line under the title
+  - image: {Object} optional image chosen in the theme editor
+  - photo: {String} built-in photo: bed, phone, man-blue or none
+{% endcomment %}
+{%- liquid
+  assign has_photo = false
+  if image != blank
+    assign has_photo = true
+  elsif photo != blank and photo != 'none'
+    assign has_photo = true
+  endif
+-%}
+<div class="ocu-hero {% if has_photo %}ocu-hero--photo{% else %}ocu-hero--short{% endif %}">
+  {%- if image != blank -%}
+    <img class="ocu-hero__img" src="{{ image | image_url: width: 1600 }}" alt="" width="{{ image.width }}" height="{{ image.height }}">
+  {%- elsif has_photo -%}
+    {%- assign file = 'ocu-' | append: photo | append: '.webp' -%}
+    <img class="ocu-hero__img" src="{{ file | asset_url }}" alt="" width="1400" height="700"{% if photo == 'bed' %} style="object-position: 78% 30%"{% elsif photo == 'man-blue' %} style="object-position: 50% 30%"{% endif %}>
+  {%- endif -%}
+  <div class="ocu-in">
+    <h1>{{ title }}</h1>
+    {%- if text != blank %}<p>{{ text }}</p>{% endif -%}
+  </div>
+</div>

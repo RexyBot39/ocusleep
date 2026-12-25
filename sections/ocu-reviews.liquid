@@ -1,0 +1,105 @@
+<div class="ocu-sec {{ section.settings.tone }}"><div class="ocu-in">
+  <div class="ocu-two">
+    <blockquote class="ocu-quote">“{{ section.settings.quote | escape }}”</blockquote>
+    <div><p class="ocu-lead">{{ section.settings.name | escape }}</p>
+      {% render 'ocu-score', score: section.settings.score, count: section.settings.count %}
+      {%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn ocu-btn--line" style="margin-top: 28px" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+  {%- if section.blocks.size > 0 -%}<div class="ocu-voices">
+    {%- for block in section.blocks -%}
+      <figure {{ block.shopify_attributes }}><blockquote>“{{ block.settings.quote | escape }}”</blockquote><figcaption>{{ block.settings.name | escape }}</figcaption></figure>
+    {%- endfor -%}
+  </div>{%- endif -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Reviews",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Main quote",
+      "default": "I usually put the glasses on at 7pm, and by 8:30 I’m able to fall asleep with ease."
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Sharon T., verified buyer"
+    },
+    {
+      "type": "text",
+      "id": "score",
+      "label": "Rating",
+      "default": "4.7 out of 5"
+    },
+    {
+      "type": "text",
+      "id": "count",
+      "label": "Review count",
+      "default": "from 238 reviews"
+    },
+    {
+      "type": "paragraph",
+      "content": "The rating and count come from Judge.me when available. These are the fallback."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Read the reviews"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-dusk"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Reviews"
+    }
+  ]
+}
+{% endschema %}

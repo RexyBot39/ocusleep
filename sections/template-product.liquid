@@ -1,263 +1,56 @@
-{{ 'style.css' | asset_url | stylesheet_tag }}
-{% case section.settings.image_size %}
-	{% when 'small' %}
-		{% assign product_img_block = 'col-sm-6 col-sm-4' %}
-		{% assign product_info_block = 'col-sm-6 col-sm-8' %}
-		{% assign img_size = '370x370' %}
-		{% assign thumb_size = '110x110' %}
-
-	{% when 'medium' %}
-		{% assign product_img_block = 'col-sm-6' %}
-		{% assign product_info_block = 'col-sm-6' %}
-		{% assign img_size = '570x570' %}
-		{% assign thumb_size = '98x98' %}
-
-	{% when 'full' %}
-		{% assign product_img_block = 'col-sm-6 col-md-12' %}
-		{% assign product_info_block = 'col-sm-6 col-md-12' %}
-		{% assign img_size = '1170x520' %}
-		{% assign thumb_size = '150x150' %}
-
-{% endcase %}
-
-{% if product.images.size == 0 %}
-	{% assign product_img_block = '' %}
-	{% assign product_info_block = 'col-sm-12' %}
-{% endif %}
-
-{% assign product_info_block = product_info_block | append: ' ' | append: section.settings.image_size %}
-
 <script type="application/json" id="product_json_{{ section.id }}">
-	{{ product | json }}
+  {{ product | json }}
 </script>
+{%- capture fit -%}{%- render 'ocu-fact', product: product, fact: 'fit' -%}{%- endcapture -%}
 
-<script type="application/json" id="variant_weights_{{ section.id }}">
-	{% raw %}{{% endraw %}{% for variant in product.variants %}{% if forloop.last %}"{{ variant.id }}":"{{ variant.weight | weight_with_unit: variant.weight_unit }}"{% else %}"{{ variant.id }}":"{{ variant.weight | weight_with_unit: variant.weight_unit }}",{% endif %}{% endfor %}{% raw %}}{% endraw %}
-</script>
+<div class="ocu-sec ocu-pale" style="padding-top: clamp(24px, 3vw, 48px)">
+  <div class="ocu-in ocu-pdp">
+    <div class="ocu-gal">
+      {%- assign first = product.featured_image | default: product.images.first -%}
+      <div class="ocu-gal__main"><img data-gal-main src="{{ first | image_url: width: 1400 }}" alt="{{ first.alt | default: product.title | escape }}" width="{{ first.width }}" height="{{ first.height }}" fetchpriority="high"></div>
+      {%- if product.images.size > 1 -%}
+        <div class="ocu-gal__thumbs">
+          {%- for image in product.images -%}
+            <button type="button" data-gal="{{ image | image_url: width: 1400 }}" aria-label="Show photo {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><img src="{{ image | image_url: width: 240 }}" alt="" width="240" height="180" loading="lazy"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
 
-<div class="container">
-	<div class="row">
-		<div class="single_product__img {{ product_img_block }}">
-			{% case product.images.size %}
-				{% when 0 %}
+    <div class="ocu-pdp__info">
+      <h1 class="single_product__title">{{ product.title }}</h1>
+      {%- if fit != blank -%}<p class="ocu-pdp__fit">{{ fit }}</p>{%- endif -%}
+      {% render 'judgeme_widgets', widget_type: 'judgeme_preview_badge', jm_style: '', concierge_install: false, product: product %}
+      <p class="ocu-pdp__price" id="single_product__price-{{ section.id }}">{{ product.price | money }}</p>
 
-				{% when 1 %}
-					<img class="img-fluid" src="{{ product.featured_image.src | product_img_url: img_size }}" alt="">
+      {%- assign single_vision = product.variants | where: 'title', 'Single Vision' | first -%}
+      <form action="/cart/add" method="post" enctype="multipart/form-data" data-section="{{ section.id }}">
+        <input type="hidden" name="properties[lenstype]" value="NP">
+        <input type="hidden" name="id" value="{{ product.first_available_variant.id }}">
+        <div class="ocu-pdp__buy">
+          <button type="submit" name="add" class="ocu-btn" id="single_product__addtocart-{{ section.id }}"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to cart without a prescription{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</button>
+          {%- if single_vision -%}
+            <a class="ocu-btn ocu-btn--line" href="{% render 'ocu-rx-url', product: product %}">Add prescription lenses, from {{ single_vision.price | money_without_trailing_zeros }}</a>
+          {%- endif -%}
+        </div>
+      </form>
+      <p class="ocu-pdp__note">14-day guarantee. Send them back for a full refund if you’re not satisfied.</p>
 
-				{% else %}
-					<div id="gallery_big-{{ section.id }}" class="gallery_big swiper swiper-container">
-						<div class="swiper-wrapper">
-							<div class="swiper-slide">
-								<img class="img-fluid" id="primary_img_{{ section.id }}" src="{{ product.images.first | product_img_url: img_size }}" alt="{{ product.images.first.alt }}">
-							</div>
-
-							{% for image in product.images offset:1 %}
-								<div class="swiper-slide">
-									<img class="img-fluid" src="{{ image.src | product_img_url: img_size }}" alt="">
-								</div>
-							{% endfor %}
-						</div>
-
-			        	<div id="prev_{{ section.id }}" class="swiper_btn swiper_btn__prev"></div>
-						<div id="next_{{ section.id }}" class="swiper_btn swiper_btn__next"></div>
-					</div>
-
-					<div id="gallery_thumbs-{{ section.id }}" class="gallery_thumbs gallery_thumbs__{{ section.settings.image_size }} swiper swiper-container">
-						<div class="swiper-wrapper">
-							{% for image in product.images %}
-								<div class="swiper-slide">
-									<img class="img-fluid" src="{{ image.src | product_img_url: thumb_size }}" alt="">
-								</div>
-							{% endfor %}
-						</div>
-					</div>
-
-			{% endcase %}
-
-		</div>
-
-		<div class="single_product__info {{ product_info_block }}">
-			<h1 class="single_product__title">{{ product.title }}</h1>
-			<p class="single_product__size">
-				{% if product.tags contains 'small' %}
-					Small/Medium
-				{% elsif product.tags contains 'medium' %}
-					Medium
-				{% elsif product.tags contains 'large' %}
-					Large
-				{% endif %}
-			</p>
-          
-            {% render 'judgeme_widgets', widget_type: 'judgeme_preview_badge', jm_style: '', concierge_install: false, product: product %}
-
-          	<p class="single_product__price"><span id="single_product__price-{{ section.id }}"><span class="money">{{ product.price | money }}</span></span></p>
-
-			<div class="single_product__details">
-				<form action="/cart/add" method="post" enctype="multipart/form-data" data-section="{{ section.id }}">
-                <input type="hidden" name="properties[lenstype]" value="NP">
-					
-          <div style="margin-top: 5rem;">
-              {% for variant in product.variants %}
-                {% if variant.title == 'Non Prescription' %}
-                  {% assign nonPrescriptionVariant = variant.id %}
-                  {% assign nonPrescriptionPrice = variant.price %}
-                {% endif %}
-                {% if variant.title == 'Single Vision' %}
-                  {% assign singleVisionVariant = variant.id %}
-                  {% assign singleVisionPrice = variant.price %}
-                {% endif %}
-                {% if variant.title == 'Bifocals' %}
-                  {% assign bifocalsVariant = variant.id %}
-                  {% assign bifocalsPrice = variant.price %}
-                {% endif %}
-                {% if variant.title == 'Progressives' %}
-                  {% assign progressivesVariant = variant.id %}
-                  {% assign progressivesPrice = variant.price %}
-                {% endif %}
-              {% endfor %}
-            
-            
-              <input type="hidden" value="{{ product.first_available_variant.id }}" name="id">
-              <button type="submit" name="add" class="f-20 button button--primary w-100" id="single_product__addtocart-{{ section.id }}"><i style="margin-right: 5%;" class="fa fa-shopping-cart"></i>Add To Cart</button>
-
-              <p style="margin: 0.5rem 0; text-align: center;">or</p>
-
-              <a class="f-20 button button--primary outline-button w-100" href="/pages/add-prescription-lenses?nonPrescription={{ nonPrescriptionVariant }}&nonPrescriptionPrice={{ nonPrescriptionPrice }}&singleVision={{ singleVisionVariant }}&singleVisionPrice={{ singleVisionPrice }}&bifocals={{ bifocalsVariant }}&bifocalsPrice={{ bifocalsPrice }}&progressives={{ progressivesVariant }}&progressivesPrice={{ progressivesPrice }}&basePrice={{ nonPrescriptionPrice }}">Add prescription lenses</a>
-          </div>
-
-					<div class="details_wrapper">
-						<div class="details_left">
-                          
-							{% if section.settings.show_weight %}
-								<p class="single_product__weight">
-									<b>Weight:</b>
-									<span id="single_product__weight-{{ section.id }}"></span>
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_sku %}
-								<p class="single_product__sku">
-									<b>SKU:</b>
-									<span id="single_product__sku-{{ section.id }}"></span>
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_barcode %}
-								<p class="single_product__barcode">
-									<b>Barcode:</b>
-									<span id="single_product__barcode-{{ section.id }}"></span>
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_collections %}
-								<p class="single_product__collections">
-									<b>Collections:</b>
-
-									{% if product.collections.size > 0 %}
-										<a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>{% for collection in product.collections offset:1 %}, <a href="{{ collection.url }}">{{ collection.title }}</a>{% endfor %}
-									{% else %}
-										—
-									{% endif %}
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_product_types %}
-								<p class="single_product__type">
-									<b>Product type:</b>
-
-									<span>
-										{% if product.type.size > 0 %}
-											{{ product.type }}
-										{% else %}
-											—
-										{% endif %}
-									</span>
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_vendor %}
-								<p class="single_product__vendor">
-									<b>Vendor:</b>
-									<span>{{ product.vendor }}</span>
-								</p>
-							{% endif %}
-
-							{% if section.settings.show_tags %}
-								<p class="single_product__tags">
-									<b>Tags:</b>
-
-									{% if product.tags.size > 0 %}
-										<span>{{ product.tags | first }}</span>{% for tag in product.tags offset:1 %}, <span>{{ tag }}</span>{% endfor %}
-									{% else %}
-										—
-									{% endif %}
-								</p>
-							{% endif %}
-						</div>
-
-						<div class="details_right">
-<!-- 							<p class="single_product__availability">
-								<b>Availability:</b>
-
-								<span id="single_product__availability-{{ section.id }}"></span>
-							</p> -->
-							{% comment %}
-							<p class="single_product__price"><span id="single_product__price-{{ section.id }}"><span class="money">{{ product.price | money }}</span></span></p>
-							{% endcomment %}
-							<div class="single_product__quantity">
-							  {% comment %}	
-                              <label for="single_product__quantity-{{ section.id }}">Boxes: </label>
-							  {% endcomment %}
-                              {% comment %}
-								<div class="quantity_box">
-                                  	
-									<input id="single_product__quantity-{{ section.id }}" class="quantity_input" type="text" name="quantity" value="1">
-
-									<span class="quantity_down"><i class="fa fa-minus" aria-hidden="true"></i></span>
-									<span class="quantity_up"><i class="fa fa-plus" aria-hidden="true"></i></span>
-									
-								</div>
-                              {% endcomment %}
-							</div>
-
-							{% if section.settings.show_share_buttons %}
-								{% include 'widget-social-sharing', share_title: product.title, share_link: product.url, share_image: single_product %}
-							{% endif %}
-						</div>
-					</div>
-
-				</form>
-
-			</div>
-			{% if section.settings.show_desc %}
-			<div class="product_description rte position-relative p-4 border border-dark mt-5 d-none d-lg-block">
-              		<div class="product_description__heading position-absolute top-0 bg-white ">
-              			<h3 class="f-20 fw-medium">Description</h3>
-              		</div>
-				<div class="product_description__text">{{ product.description }}</div>
-			</div>
-			{% endif %}
-		</div>
-
-			{% if section.settings.show_desc %}
-			<div class="product_description-mobile col-sm-12 d-lg-none">
-				<div class="product_description rte position-relative p-4 border border-dark mt-5">
-						<div class="product_description__heading position-absolute top-0 bg-white ">
-							<h3 class="f-20 fw-medium">Description</h3>
-						</div>
-					<div class="product_description__text">{{ product.description }}</div>
-				</div>
-			</div>
-			{% endif %}
-
-	</div>
-
+      {%- if fit != blank -%}
+        <dl class="ocu-specs">
+          <div><dt>Shape</dt><dd>{% render 'ocu-fact', product: product, fact: 'shape' %}</dd></div>
+          <div><dt>Size</dt><dd>{% render 'ocu-fact', product: product, fact: 'size' %}</dd></div>
+          <div><dt>Total width</dt><dd>{% render 'ocu-fact', product: product, fact: 'width' %}</dd></div>
+          <div><dt>Frame</dt><dd>Ultra-light, flexible TR90</dd></div>
+          <div><dt>Lens</dt><dd>Precision-tinted ophthalmic CR-39</dd></div>
+        </dl>
+      {%- endif -%}
+      {%- if product.description != blank -%}
+        <div class="ocu-more"><details><summary>Description</summary><div class="rte product_description__text">{{ product.description }}</div></details></div>
+      {%- endif -%}
+    </div>
+  </div>
 </div>
-
-	<div class="challenge-14-day">
-		<p>Enjoy our <strong>14-day Sleep Challenge Guarantee&trade;.</strong><br>If you're not satisfied, simply return for a full refund.</p>
-	</div>
-
 
 	{% if product.id == 6738548719798 %}
 		{% assign image1 = 'os-1-1.jpg' %}
@@ -276,431 +69,41 @@
 		{% assign image2_alt = 'Man wearing ocusleep glasses' %}
 	{% endif %}
 
-	<div class="model-images">
-		<div><img src="{{ image1 | file_img_url: '1024x'  }}" alt="{{ image1_alt }}" class="img-fluid"></div>
-		<div><img src="{{ image2 | file_img_url: '1024x'  }}" alt="{{ image2_alt }}" class="img-fluid"></div>
-	</div>
 
- {% if customer %}
-	{% assign customer_id = customer.id %}
-  {% else %}
-  	{% assign customer_id = "000000" %}
-  {% endif %}
+{%- if image1 -%}
+  <div class="ocu-models">
+    <img src="{{ image1 | file_img_url: '1024x' }}" alt="{{ image1_alt }}" width="1024" height="683" loading="lazy">
+    <img src="{{ image2 | file_img_url: '1024x' }}" alt="{{ image2_alt }}" width="1024" height="683" loading="lazy">
+  </div>
+{%- endif -%}
 
-<div class="reviews-wrapper">
-      <div class="container">
-{% render 'judgeme_widgets', widget_type: 'judgeme_review_widget', concierge_install: false, product: product %}
-      </div></div>
+<div class="ocu-sec ocu-night"><div class="ocu-in ocu-two">
+  <h2 class="ocu-h2">{{ section.settings.guarantee_heading | escape }}</h2>
+  <p class="ocu-lead">{{ section.settings.guarantee_text | escape }}</p>
+</div></div>
 
+<div class="ocu-sec ocu-pale reviews-wrapper"><div class="ocu-in">
+  {% render 'judgeme_widgets', widget_type: 'judgeme_review_widget', concierge_install: false, product: product %}
+</div></div>
 
-</div>
-
-
-<style>
-.outline-button {
-  background: transparent !important;
-  border: 1px solid rgba(var(--color-button), var(--alpha-button-background)) !important;
-  color: rgba(var(--color-button), var(--alpha-button-background)) !important;
-}
-.section_single-product .gallery_thumbs .swiper-slide {
-  width: calc(100vw / 3 - 20px);
-  height: calc(100vw / 3 - 20px);
-  display: flex;
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  align-content: center;
-  border: 0.5px solid #00000030;
-  box-sizing: border-box;
-}
-.section_single-product .gallery_thumbs .swiper-slide-thumb-active {
-  border-color: rgb(52, 50, 100);
-}
-.product_description__heading {
-  transform: translate(0%, -50%);
-}
-p.single_product__size {
-  background-color: #343264;
-  color: #fff;
-  width: max-content;
-  padding-inline: 0.5em;
-  border-radius: 30px;
-  font-size: 12px;
-}
-.section_template__product {
-  margin: 50px 0 0;
-}
-.model-images {
-  margin: 5rem 0;
-}
-
-.model-images > div:first-child {
-  margin-bottom: 1rem;
-}
-
-@media (min-width: 576px) {
-	.section_single-product .gallery_thumbs .swiper-slide {
-		height: calc(270px / 3 - 16px);
-	}
-}
-
-@media (min-width: 768px) {
-  .model-images {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .model-images > div:first-child {
-    margin-right: 1rem;
-    margin-bottom: 0;
-  }
-  .model-images img {
-    width: 100%;
-  }
-  .section_single-product .gallery_thumbs .swiper-slide {
-    height: calc(360px / 3 - 16px);
-  }
-}
-
-@media (min-width: 992px) {
-	.section_single-product .gallery_thumbs .swiper-slide {
-		height: calc(480px / 3 - 30px);
-	}
-}
-
-@media (min-width: 1200px) {
-	.section_single-product .gallery_thumbs .swiper-slide {
-		height: calc(570px / 3 - 30px);
-	}
-}
-
-@media (min-width: 1400px) {
-	.section_single-product .gallery_thumbs .swiper-slide {
-		height: calc(660px / 3 - 30px);
-	}
-}
-
-.challenge-14-day {
-  text-align: center;
-  margin: 6rem 0;
-  font-size: 18px;
-  line-height: 30px;
-  color: #3c3a82;
-}
-
-.jdgm-rev__icon {
-}
-
-.jdgm-rev__rating {
-  margin-bottom: 5px;
-  display: block;
-}
-
-.jdgm-rev__buyer-badge {
-  font-size: 70%;
-  padding: 6px 12px;
-  border-radius: 30px;
-}
-</style>
+<script>
+  document.querySelectorAll('[data-gal]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var main = document.querySelector('[data-gal-main]');
+      main.src = button.dataset.gal;
+      document.querySelectorAll('[data-gal]').forEach(function (b) { b.removeAttribute('aria-current'); });
+      button.setAttribute('aria-current', 'true');
+    });
+  });
+</script>
 
 {% schema %}
 {
-	"name": "Product template",
-	"class": "section section_single-product section_product section_template__product",
-	"settings": [
-
-		// IMAGES ///////////////////////////////////////////////////////////
-		{
-			"type": "header",
-			"content": "Images"
-		},
-		{
-			"type": "select",
-			"id": "image_size",
-			"label": "Image size",
-			"options": [
-				{
-					"value": "small",
-					"label": "Small (370x370)"
-				},
-				{
-					"value": "medium",
-					"label": "Medium (570x570)"
-				},
-				{
-					"value": "full",
-					"label": "Full-width (1170x520)"
-				}
-			],
-			"default": "medium"
-		},
-		{
-			"type": "select",
-			"id": "image_alignment",
-			"label": "Image alignment",
-			"options": [
-				{
-					"value": "top",
-					"label": "Top"
-				},
-				{
-					"value": "center",
-					"label": "Middle"
-				},
-				{
-					"value": "bottom",
-					"label": "Bottom"
-				}
-			]
-		},
-
-
-		// SETTINGS /////////////////////////////////////////////////////////
-		{
-			"type": "header",
-			"content": "Settings"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_weight",
-			"label": "Show weight"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_sku",
-			"label": "Show SKU"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_barcode",
-			"label": "Show barcode"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_collections",
-			"label": "Show collections"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_product_types",
-			"label": "Show product types"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_vendor",
-			"label": "Show vendor"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_tags",
-			"label": "Show tags"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_share_buttons",
-			"label": "Show social sharing buttons"
-		},
-		{
-			"type": "checkbox",
-			"id": "show_desc",
-			"label": "Show description"
-		}
-	]
+  "name": "Product template",
+  "class": "section section_single-product section_product section_template__product",
+  "settings": [
+    { "type": "text", "id": "guarantee_heading", "label": "Guarantee heading", "default": "Sleep on it for 14 nights" },
+    { "type": "textarea", "id": "guarantee_text", "label": "Guarantee text", "default": "Enjoy our 14-day Sleep Challenge Guarantee. If you're not satisfied, simply return for a full refund." }
+  ]
 }
 {% endschema %}
-
-{% javascript %}
-
-jQuery(document).ready(function($) {
-
-	var sectionID = $('.section_product').attr('id').replace('shopify-section-', '');
-
-	var productLoad = function() {
-
-
-		// PRODUCT IMAGES
-		var primaryImg = $('#primary_img_' + sectionID);
-		var galleryImages = $('#gallery_big-' + sectionID);
-        var gallerySlidesQuantity = document.getElementById('gallery_big-' + sectionID).querySelectorAll('.swiper-slide').length;
-		var galleryImagesPrev = $('#prev_' + sectionID);
-		var galleryImagesNext = $('#next_' + sectionID);
-
-		var galleryThumbs = $('#gallery_thumbs-' + sectionID);
-
-		if ( galleryThumbs.hasClass('gallery_thumbs__small') ) {
-			var thumbsCount = 3;
-		}
-		else if ( galleryThumbs.hasClass('gallery_thumbs__medium') ) {
-			var thumbsCount = 5;
-		}
-		else {
-			var thumbsCount = 7;
-		};
-		var galleryThumbSlider = new Swiper('#gallery_thumbs-' + sectionID, {
-			slidesPerView: 3,
-            centerInsufficientSlides: true,
-			breakpoints: {
-				991: {
-                    spaceBetween: 15,
-				}
-			},
-			spaceBetween: 8,
-			touchRatio: 0.2,
-			slideToClickedSlide: true,
-		});
-
-      	var galleryImageSlider = new Swiper('#gallery_big-' + sectionID, {
-			slidesPerView: 1,
-            prevButton: galleryImagesPrev,
-			nextButton: galleryImagesNext,
-			thumbs: {
-				swiper: galleryThumbSlider,
-			},
-		});
-
-		// PRODUCT OPTIONS
-		var productSelect = 'product_select_' + sectionID;
-
-		var productArray = JSON.parse( $('#product_json_' + sectionID).html() );
-		var variantWeights = JSON.parse( $('#variant_weights_' + sectionID).html() );
-
-		var productWeight = $('#single_product__weight-' + sectionID);
-		var productSKU = $('#single_product__sku-' + sectionID);
-		var productBarcode = $('#single_product__barcode-' + sectionID);
-
-		var productAvailability = $('#single_product__availability-' + sectionID);
-		var productPrice = $('#single_product__price-' + sectionID);
-
-		var productQuantity = $('#single_product__quantity-' + sectionID);
-		var productAdd = $('#single_product__addtocart-' + sectionID);
-
-
-		selectCallback = function(variant, selector) {
-			if ( variant && variant.available ) {
-
-
-				// VARIANT WEIGHT
-				if ( variant.requires_shipping == true ) {
-
-					for ( var i in variantWeights ) {
-						var i = parseInt(i);
-
-						if ( i == variant.id ) {
-							productWeight.html( variantWeights[i] );
-						};
-					};
-				}
-				else {
-					productWeight.html( '—' );
-				};
-
-
-				// VARIANT SKU
-				if ( variant.sku && variant.sku.length ) {
-					productSKU.html( variant.sku );
-				}
-				else {
-					productSKU.html( '—' );
-				};
-
-
-				// VARIANT BARCODE
-				if ( variant.barcode != null ) {
-					productBarcode.html( variant.barcode );
-				}
-				else {
-					productBarcode.html( '—' );
-				};
-
-
-				// VARIANT AVAILABILITY
-				if ( variant.inventory_management != null ) {
-
-					if ( ( variant.inventory_quantity == 0 ) && ( variant.inventory_policy == 'continue' ) ) {
-						productAvailability.removeClass('notify_danger').addClass('notify_success').html( producText.available );
-					}
-					else {
-						productAvailability.removeClass('notify_danger').addClass('notify_success').html( variant.inventory_quantity + ' ' + producText.items );
-					};
-
-				}
-				else {
-					productAvailability.removeClass('notify_danger').addClass('notify_success').html( producText.available );
-				};
-
-
-				// VARIANT PRICE
-				if ( variant.price < variant.compare_at_price ) {
-					productPrice.html( '<span class="money">' + Shopify.formatMoney(variant.price, theme.moneyFormat) + '</span>' + '<span class="money money_sale">' + Shopify.formatMoney(variant.compare_at_price, theme.moneyFormat) + '</span><span class="money_sale_percent">– ' + parseInt( 100 - ( variant.price*100 )/variant.compare_at_price ) + '%</span>');
-				}
-				else {
-					productPrice.html( '<span class="money">' + Shopify.formatMoney(variant.price, theme.moneyFormat) + '</span>' );
-				};
-
-
-				// VARIANT QUANTITY
-				productQuantity.removeAttr('disabled', 'disabled');
-
-
-				// VARIANT ADD TO CART BUTTON
-				productAdd.removeAttr('disabled', 'disabled');
-
-
-				// SWITCH VARIANT IMAGE
-				var newImage = variant.featured_image;
-				var element = primaryImg[0];
-
-				Shopify.Image.switchImage(newImage, element, function(newImageSizedSrc, newImage, element) {
-					galleryImageSlider.slides.each(function(i) {
-						var thumb = $(this).find('img').attr('src').replace('_crop_top', '').replace('_crop_center', '').replace('_crop_bottom', '').replace(/\?v=.*/ , '');
-						var newImg = newImageSizedSrc.replace(/\?v=.*/ , '');
-
-						if ( thumb == newImg ) {
-							galleryImageSlider.slideTo(i);
-						};
-					});
-				});
-
-			}
-			else {
-				// VARIANT AVAILABILITY
-				productAvailability.removeClass('notify_success').addClass('notify_danger').html( producText.unavailable );
-
-
-				// VARIANT QUANTITY
-				productQuantity.attr('disabled', 'disabled');
-
-
-				// VARIANT ADD TO CART BUTTON
-				productAdd.attr('disabled', 'disabled');
-
-			};
-
-
-			// SWITCH CURRENCY
-			if ( typeof theme.shopCurrency != 'undefined' ) {
-				var newCurrency = Currency.cookie.read();
-				var moneySelector = productPrice.find('span.money');
-				Currency.convertAll( theme.shopCurrency, newCurrency, moneySelector, 'money_format' );
-
-			};
-
-		};
-	};
-
-
-	// LOADING PRODUCTS
-	productLoadTrigger = true;
-
-	$(document).on('shopify:section:load', '#shopify-section-' + sectionID, function() {
-		productLoad();
-		productLoadTrigger = false;
-	});
-
-	if ( productLoadTrigger = true ) {
-		productLoad();
-	};
-
-});
-  
-{% endjavascript %}

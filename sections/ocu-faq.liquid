@@ -1,0 +1,44 @@
+<div class="ocu-sec ocu-pale"><div class="ocu-in ocu-faq">
+  <h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2>
+  <div>{%- for block in section.blocks -%}
+    <details {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}><summary>{{ block.settings.question | escape }}</summary><div>{{ block.settings.answer | newline_to_br }}</div></details>
+  {%- endfor -%}</div>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Questions",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Good questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Questions"
+    }
+  ]
+}
+{% endschema %}

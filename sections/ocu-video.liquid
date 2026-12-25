@@ -1,0 +1,35 @@
+<div class="ocu-sec ocu-night ocu-video" style="padding-top: 0"><div class="ocu-in">
+  {%- if section.settings.heading != blank -%}<h2 class="ocu-h2" style="margin-bottom: 36px">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  <video controls playsinline preload="none"{% if section.settings.poster != blank %} poster="{{ section.settings.poster | image_url: width: 1400 }}"{% endif %}><source src="{{ section.settings.url | escape }}" type="video/mp4"></video>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Video",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See it in two minutes"
+    },
+    {
+      "type": "text",
+      "id": "url",
+      "label": "Video address (mp4)",
+      "default": "https://cdn.shopify.com/s/files/1/0560/2233/5670/files/homepage-video-v2.mp4?v=1649289111"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Still image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Video"
+    }
+  ]
+}
+{% endschema %}

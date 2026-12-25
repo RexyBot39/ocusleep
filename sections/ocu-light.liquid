@@ -1,0 +1,81 @@
+<div class="ocu-sec {{ section.settings.tone }}"><div class="ocu-in ocu-two">
+  <div><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><p class="ocu-lead" style="margin-top: 22px">{{ section.settings.text | escape }}</p></div>
+  <div class="ocu-bars">
+    <div><b>{{ section.settings.label_1 | escape }}</b><div class="ocu-bar" aria-hidden="true"><i style="width: 8.75%"></i></div>{{ section.settings.note_1 | escape }}</div>
+    <div><b>{{ section.settings.label_2 | escape }}</b><div class="ocu-bar" aria-hidden="true"><i style="width: 35%"></i><i style="width: 30%"></i></div>{{ section.settings.note_2 | escape }}</div>
+  </div>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Light chart",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your eyes tell your brain what time it is"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Special cells in the retina watch for blue and green light. When they see it, they tell your brain it's daytime, and melatonin waits. LED bulbs, phones and TVs give off plenty of both."
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "First bar",
+      "default": "Standard blue-light glasses"
+    },
+    {
+      "type": "text",
+      "id": "note_1",
+      "label": "First note",
+      "default": "Block up to 415 nm"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Second bar",
+      "default": "Ocusleep"
+    },
+    {
+      "type": "text",
+      "id": "note_2",
+      "label": "Second note",
+      "default": "Block up to 520 nm, then taper through 640 nm"
+    },
+    {
+      "type": "paragraph",
+      "content": "The bar lengths are drawn for these numbers (380 to 780 nm)."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-dusk"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Light chart"
+    }
+  ]
+}
+{% endschema %}

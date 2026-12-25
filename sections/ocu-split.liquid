@@ -1,0 +1,135 @@
+<div class="ocu-sec {{ section.settings.tone }}"><div class="ocu-in ocu-two ocu-split{% if section.settings.flip %} ocu-split--flip{% endif %}">
+<div class="ocu-split__img{% if section.settings.image == blank %} ocu-photo-{{ section.settings.photo }}{% endif %}">{%- if section.settings.image != blank -%}
+  <img src="{{ section.settings.image | image_url: width: 1920 }}" alt="{{ section.settings.image.alt | default: section.settings.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy" style="aspect-ratio: {{ section.settings.shape }}">
+{%- else -%}
+  {%- assign file = 'ocu-' | append: section.settings.photo | append: '.webp' -%}
+  <img src="{{ file | asset_url }}" alt="{{ section.settings.alt | escape }}" width="1400" height="1000" loading="lazy" style="aspect-ratio: {{ section.settings.shape }}">
+{%- endif -%}</div>
+<div><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><div class="ocu-lead">{{ section.settings.text }}</div>{%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}</div>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Photo and words",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sleep on it for 14 nights"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>If you're not falling asleep more easily, send them back for a full refund.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Shop sleep glasses"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (leave empty for the built-in photo)"
+    },
+    {
+      "type": "select",
+      "id": "photo",
+      "label": "Built-in photo",
+      "options": [
+        {
+          "value": "bed",
+          "label": "Woman in bed with laptop"
+        },
+        {
+          "value": "phone",
+          "label": "Woman with phone"
+        },
+        {
+          "value": "man-blue",
+          "label": "Man in blue shirt"
+        },
+        {
+          "value": "man-cream",
+          "label": "Man in cream sweater"
+        },
+        {
+          "value": "woman-arch",
+          "label": "Woman in blue sweater"
+        },
+        {
+          "value": "os1-side",
+          "label": "OS-1 from the side"
+        }
+      ],
+      "default": "phone"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Photo shape",
+      "options": [
+        {
+          "value": "5 / 4",
+          "label": "Landscape"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait"
+        }
+      ],
+      "default": "5 / 4"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Photo description",
+      "default": "Woman in bed looking at her phone through Ocusleep glasses"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "Photo on the right",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-night"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Photo and words"
+    }
+  ]
+}
+{% endschema %}

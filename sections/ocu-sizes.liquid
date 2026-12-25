@@ -1,0 +1,49 @@
+<div class="ocu-sec ocu-pale" id="frames"><div class="ocu-in">
+  <div class="ocu-rowhead"><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+  {%- assign frames = section.settings.collection.products | where: 'available' | sort: 'title' -%}
+  {%- for product in frames -%}
+    {%- capture fit -%}{%- render 'ocu-fact', product: product, fact: 'fit' -%}{%- endcapture -%}
+    {%- if fit != blank -%}
+      <a class="ocu-row" href="{{ product.url }}">
+        <strong>{{ product.title | remove: 'SleepMax ' | escape }}</strong>
+        <img src="{{ product.featured_image | image_url: width: 1100 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" loading="lazy">
+        <span><b>{{ fit }}</b><br>{% render 'ocu-fact', product: product, fact: 'shape' %}, {% render 'ocu-fact', product: product, fact: 'width' %} wide<em>Shop {{ product.title | escape }}</em></span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Sizes",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find your size"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "$95, or from $120 with your prescription"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows each frame tagged small, medium or large."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Sizes"
+    }
+  ]
+}
+{% endschema %}

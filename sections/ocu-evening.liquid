@@ -1,0 +1,79 @@
+<div class="ocu-sec {{ section.settings.tone }}"><div class="ocu-in">
+  <h2 class="ocu-h2" style="max-width: 15em">{{ section.settings.heading | escape }}</h2>
+  <ol class="ocu-steps">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><strong>{{ block.settings.time | escape }}</strong><p>{{ block.settings.text | escape }}</p></li>
+    {%- endfor -%}
+  </ol>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Evening timeline",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Two hours, and you don't have to give anything up"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-night"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Time",
+      "settings": [
+        {
+          "type": "text",
+          "id": "time",
+          "label": "Time",
+          "default": "8 pm"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Put your glasses on."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Evening timeline",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

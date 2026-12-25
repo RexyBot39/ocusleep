@@ -1,63 +1,23 @@
-<link rel="stylesheet" href="{{ 'section-main-page.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'component-rte.css' | asset_url }}" media="print" onload="this.media='all'">
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+{{ 'component-rte.css' | asset_url | stylesheet_tag }}
 
-<noscript>{{ 'section-main-page.css' | asset_url | stylesheet_tag }}</noscript>
-<noscript>{{ 'component-rte.css' | asset_url | stylesheet_tag }}</noscript>
+{%- liquid
+  assign hero_title = page.title
+  if section.settings.banner and section.settings.title__heading != blank
+    assign hero_title = section.settings.title__heading
+  endif
+-%}
+{%- capture hero_title_safe -%}{{ hero_title | escape }}{%- endcapture -%}
+{%- capture hero_text_safe -%}{{ section.settings.hero_text | escape }}{%- endcapture -%}
+{% render 'ocu-page-hero', title: hero_title_safe, text: hero_text_safe, image: section.settings.hero_image, photo: section.settings.hero_photo %}
 
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-  .main-banner-header {
-    {% if section.settings.banner_sec_img %}
-      background-image:URL('{{ section.settings.banner_sec_img | img_url:'master' }}');
-      background-size: cover;
-      background-position: center;
-      background-repeat:no-repeat;
-      min-height:250px;
-      display: flex;
-      align-items: center;
-      color: #343264;
-    {% else %}
-      background-color:#343264;
-      text-align:center;
-    {% endif %}
-  }
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-  @media screen and (max-width: 767px) {
-    .main-banner-header--mobile-img {
-      background-image: url('{{ section.settings.banner_mobile_img | img_url:'master' }}');
-      background-position: left top;
-    }
-  }
-{%- endstyle -%}
-  {% if section.settings.banner %}
-    <section class="main-banner-header {% if section.settings.banner_mobile_img %}main-banner-header--mobile-img{% endif %} " id="section--{{ section.id }}">
-  <div class="container">
-    <div class="{{ section.name }} row">
-       <h1 class="py-5 f-50  {% if section.settings.banner_sec_img %}text-start text-blue {% else %}text-center text-white{% endif %}">{{ section.settings.title__heading }}</h1>
+{%- if section.settings.outer_content -%}
+  <div class="page_{{ page.handle }} page-width page-width--narrow ocu-page">
+    <div class="rte {{ page.handle }}">
+      {{ page.content }}
     </div>
   </div>
-</section>
-      {% endif %}
-      {% if section.settings.outer_content %}
-<div class="page_{{ page.handle }} page-width page-width--narrow section-{{ section.id }}-padding">
-{% if section.settings.page_title %}
-  <h1 class="main-page-title page-title h0">
-    {{ page.title | escape }}
-  </h1>
-  {% endif %}
-  <div class="rte {{ page.handle }}">
-    {{ page.content }}
-  </div>
-</div>
-{% endif %}
+{%- endif -%}
 
 {% schema %}
 {
@@ -65,39 +25,63 @@
   "tag": "section",
   "class": "section",
   "settings": [
-     {
+    {
       "type": "checkbox",
       "id": "banner",
       "label": "Banner",
-         "default":false
+      "default": false
     },
-     {
+    {
       "type": "checkbox",
       "id": "outer_content",
       "label": "External content",
-         "default":true
+      "default": true
     },
-     {
+    {
       "type": "checkbox",
       "id": "page_title",
       "label": "page title",
-         "default":true
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hero_text",
+      "label": "Line under the title"
     },
     {
       "type": "image_picker",
-      "id": "banner_sec_img",
-      "label": "Banner Image"
+      "id": "hero_image",
+      "label": "Hero photo (leave empty for the built-in photo)"
     },
     {
-      "type": "image_picker",
-      "id": "banner_mobile_img",
-      "label": "Banner Mobile Image"
+      "type": "select",
+      "id": "hero_photo",
+      "label": "Built-in photo",
+      "options": [
+        {
+          "value": "none",
+          "label": "No photo"
+        },
+        {
+          "value": "bed",
+          "label": "Woman in bed with laptop"
+        },
+        {
+          "value": "phone",
+          "label": "Woman with phone"
+        },
+        {
+          "value": "man-blue",
+          "label": "Man in blue shirt"
+        }
+      ],
+      "default": "none"
     },
-       {
+    {
       "type": "text",
       "id": "title__heading",
       "label": "Section Title",
-         "default":"Title"
+      "default": "Title"
     },
     {
       "type": "header",

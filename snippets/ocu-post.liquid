@@ -1,0 +1,9 @@
+{%- comment -%} One blog post tile. Accepts: article, show_date {%- endcomment -%}
+<a class="ocu-post" href="{{ article.url }}">
+  {%- if article.image -%}
+    <img src="{{ article.image | image_url: width: 800 }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}" loading="lazy">
+  {%- else -%}<div class="ocu-post__blank"></div>{%- endif -%}
+  <h2>{{ article.title | escape }}</h2>
+  <p>{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+  {%- if show_date -%}{{ article.published_at | time_tag: format: 'date' }}{%- endif -%}
+</a>

@@ -1,0 +1,49 @@
+<div class="ocu-sec ocu-pale" style="padding-top: 0"><div class="ocu-in ocu-faq">
+  <h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2>
+  <ul class="ocu-research">{%- for block in section.blocks -%}
+    <li {{ block.shopify_attributes }}><p>{{ block.settings.text | escape }}</p>{%- if block.settings.source != blank -%}<small>{%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.source | escape }}</a>{%- else -%}{{ block.settings.source | escape }}{%- endif -%}</small>{%- endif -%}</li>
+  {%- endfor -%}</ul>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Research",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What the research says"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "study",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Finding"
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Research"
+    }
+  ]
+}
+{% endschema %}

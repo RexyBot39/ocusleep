@@ -1,0 +1,10 @@
+{%- comment -%} Link to the prescription page for a frame. add-prescription-lenses.js reads these values. {%- endcomment -%}
+{%- for variant in product.variants -%}
+  {%- case variant.title -%}
+    {%- when 'Non Prescription' -%}{%- assign np = variant -%}
+    {%- when 'Single Vision' -%}{%- assign sv = variant -%}
+    {%- when 'Bifocals' -%}{%- assign bi = variant -%}
+    {%- when 'Progressives' -%}{%- assign pr = variant -%}
+  {%- endcase -%}
+{%- endfor -%}
+/pages/add-prescription-lenses?nonPrescription={{ np.id }}&nonPrescriptionPrice={{ np.price }}&singleVision={{ sv.id }}&singleVisionPrice={{ sv.price }}&bifocals={{ bi.id }}&bifocalsPrice={{ bi.price }}&progressives={{ pr.id }}&progressivesPrice={{ pr.price }}&basePrice={{ np.price }}&frame={{ product.handle }}

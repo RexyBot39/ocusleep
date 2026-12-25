@@ -130,7 +130,7 @@
                 <th>P.D.</th>
                 <td colspan="2" class="pd">
                   <span>{{ item.properties['odpd'] }}</span>
-                  {% if item.properties['ospd'] != '' %}
+                  {% if item.properties['ospd'] != blank %}
                     <span> / {{ item.properties['ospd'] }}</span>
                   {% endif %}
                 </td>

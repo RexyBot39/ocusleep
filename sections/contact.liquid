@@ -1,69 +1,20 @@
-
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    background-color:{{section.settings.bg_color}} !important;
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-  .text_color{
-    color:{{section.settings.text_color}} !important;
-  }
-.content_wrapper{
-      background-image: url(//cdn.shopify.com/s/files/1/0560/2233/5670/files/Frame_1.png?v=1668755878);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: bottom;
-  border-radius:10px 0 0 10px;
-  padding:clamp(1.5em,6vw,3em);
-}
-    @media screen and (max-width: 600px) {
-    .section-{{ section.id }}-padding {
-   padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
-    }
-  @media screen and (min-width: 767px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
-<section class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient" id="section--{{ section.id }}">
-  <div class="container">
-    <div class="{{ section.id }} row bg-white p-2 rounded ">
-      <div class="col-lg-5 col-12 p-0">
-        <div class="content_wrapper">
-         <div class="contact_us--header pb-5"> <h2 class="contact_us--title text_color f-50">{{ section.settings.title__heading }}</h2>
-          <p class="contact_us--disc text_color">{{ section.settings.title__disc }}</p>
+<div class="ocu-sec ocu-pale" style="padding-top: clamp(44px, 5vw, 80px)"><div class="ocu-in ocu-faq">
+  <div>
+    <dl class="ocu-contact">
+      {%- for block in section.blocks -%}
+        {%- assign value = block.settings.title -%}
+        <div {{ block.shopify_attributes }}>
+          {%- if value contains '@' -%}<dt>Email</dt><dd><a href="mailto:{{ value | strip }}">{{ value }}</a></dd>
+          {%- elsif block.settings.show_link -%}<dt>Phone</dt><dd><a href="tel:{{ value | strip }}">{{ value }}</a></dd>
+          {%- else -%}<dt>Address</dt><dd>{{ value }}</dd>{%- endif -%}
         </div>
-        <div class="contact_us--info py-5">
-          {% for block in section.blocks %}
-      
-              <div class="contact_info py-4 d-flex align-items-center">
-                {% if block.settings.list_img %}
-                  <img class="img-fluid" src="{{ block.settings.list_img | img_url:'master' }}">
-                  {% else %}
-                <img class="img-fluid" src="https://cdn.shopify.com/s/files/1/0560/2233/5670/files/bxs_phone-call.png">{% endif %}
-            {% assign prep_url =block.settings.link_type %}
-            {% if block.settings.show_link %}<a class="contact_link ps-4 text-decoration-none text-start text_color" href="{{ block.settings.title | prepend:prep_url  }}">{{ block.settings.title }}</a>
-              {% else %}
-              <span class="contact_link ps-4 text-decoration-none text-start text_color">{{ block.settings.title }}</span>
-              {% endif %}</div>
-            {% endfor %}
-        </div>
-          <div class="contact__social pt-6">{% render "social" %}</div>
-        </div>
-      </div>
-       <div class="col-lg-6 col-12 p-0">
-         <div class="contact_form--wrapper p-6">
-           {% render 'contact-form-fields',
-           button_text:section.settings.title__button
-           %}
-         </div>
-       </div>
-    </div>
+      {%- endfor -%}
+    </dl>
+    {% render 'social' %}
   </div>
-</section>
+  <div>{% render 'contact-form-fields', button_text: section.settings.title__button %}</div>
+</div></div>
+
 {% schema %}
   {
     "name": "contact-form",
@@ -209,9 +160,3 @@
     ]
   }
 {% endschema %}
-
-{% stylesheet %}
-{% endstylesheet %}
-
-{% javascript %}
-{% endjavascript %}
