@@ -410,3 +410,11 @@
 .ocu .product-card-wrapper .card__heading, .ocu .article-card-wrapper .card__heading { word-break: normal; overflow-wrap: normal; }
 .ocu .product-card-wrapper .price { font-family: var(--ocu-sans); text-align: left; }
 @media (max-width: 749px) { .ocu .product-card-wrapper .card__heading, .ocu .product-card-wrapper .card__heading a, .ocu .article-card-wrapper .card__heading a { font-size: 21px !important; } }
+
+/* ---------- Shop strip and plain words ---------- */
+.ocu-shop--three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 262px), 1fr)); margin-top: 40px; }
+.ocu main .ocu-night a.ocu-card, .ocu main .ocu-dusk a.ocu-card, .ocu .ocu-night .ocu-card h3, .ocu .ocu-dusk .ocu-card h3 { color: inherit; }
+.ocu .ocu-two.ocu-in > .ocu-words__text { font-size: 21px; line-height: 1.6; }
+.ocu-words .ocu-two { align-items: start; border-top: 1px solid currentColor; padding-top: 40px; }
+.ocu-words.ocu-pale { padding-top: 0; }
+.ocu-words__text p:first-child { margin-top: 0; }

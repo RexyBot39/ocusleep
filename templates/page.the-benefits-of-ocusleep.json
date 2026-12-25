@@ -4,12 +4,13 @@
       "type": "main-page",
       "settings": {
         "banner": true,
-        "outer_content": true,
+        "outer_content": false,
         "page_title": true,
         "title__heading": "Benefits of Ocusleep",
         "padding_top": 28,
         "padding_bottom": 60,
-        "hero_photo": "phone"
+        "hero_photo": "phone",
+        "hero_text": "Your eyes: the key to better sleep"
       }
     },
     "nights": {
@@ -18,12 +19,73 @@
         "link": "shopify://collections/products",
         "photo": "man-cream",
         "shape": "1 / 1",
-        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses",
+        "heading": "What is the 14‑Day Challenge?",
+        "text": "<p>We’re so confident in the effectiveness of Ocusleep™ that we’ve created the 14-Day Sleep Challenge Guarantee™. Wear the glasses for 14 days, and if you don’t notice a significant improvement in falling asleep, you can return them for a full refund—no questions asked.</p><p>Let Ocusleep™ be your simple, natural solution to better rest.</p>",
+        "button": "Shop sleep glasses"
+      }
+    },
+    "what": {
+      "type": "ocu-split",
+      "settings": {
+        "heading": "What is Ocusleep™?",
+        "text": "<p>Ocusleep™ is a revolutionary solution developed by eye doctors to help you fall asleep naturally. Our specially designed lenses feature a precision tint that filters out specific wavelengths of light that interfere with your brain’s production of melatonin—the essential sleep hormone.</p>",
+        "button": "",
+        "photo": "woman-arch",
+        "shape": "1 / 1",
+        "alt": "Smiling woman in a blue sweater wearing Ocusleep glasses",
+        "tone": "ocu-pale"
+      }
+    },
+    "need": {
+      "type": "ocu-split",
+      "settings": {
+        "heading": "Why do I need Ocusleep™?",
+        "text": "<p>Trouble falling asleep is a widespread issue affecting people of all ages, worsened by increased exposure to LED lighting and electronic screens. These devices emit high-intensity light that disrupts your body’s natural sleep rhythm, making it harder to unwind and rest.</p>",
+        "button": "",
+        "photo": "bed",
+        "shape": "5 / 4",
+        "alt": "Woman in bed using a laptop in the dark, wearing Ocusleep glasses",
+        "tone": "ocu-pale",
+        "flip": true
+      }
+    },
+    "light": {
+      "type": "ocu-light",
+      "settings": {
+        "heading": "How does Ocusleep™ work?",
+        "text": "Exposure to blue and green light in the evening sends signals to specialized cells in your eyes that tell your brain to stay awake. This disrupts the natural release of melatonin. Ocusleep™ lenses are infused with a custom pigment that effectively blocks blue light and part of the green light spectrum, allowing your body to naturally produce melatonin and prepare for sleep.",
+        "tone": "ocu-dusk"
+      }
+    },
+    "color": {
+      "type": "ocu-split",
+      "settings": {
+        "heading": "Why are the lenses orange?",
+        "text": "<p>The vibrant orange tint of Ocusleep™ lenses is not only visually soothing but also integral to their effectiveness. While the color may seem bold at first, your eyes quickly adjust, and your vision remains clear and comfortable, ensuring no negative impact on your visual experience.</p>",
+        "button": "",
+        "photo": "man-blue",
+        "shape": "1 / 1",
+        "alt": "Man in a blue shirt wearing Ocusleep glasses",
+        "tone": "ocu-pale"
+      }
+    },
+    "crucial": {
+      "type": "ocu-words",
+      "settings": {
+        "heading": "Why is sleep so crucial?",
+        "text": "<p>Sleep is vital for your overall well-being, directly impacting your physical health, mental sharpness, and emotional resilience. Chronic sleep deprivation is linked to serious health conditions, including diabetes, high blood pressure, obesity, Alzheimer’s disease, and even a shortened lifespan.</p>",
+        "tone": "ocu-pale"
       }
     }
   },
   "order": [
     "main",
+    "what",
+    "need",
+    "light",
+    "color",
+    "crucial",
     "nights"
   ]
 }

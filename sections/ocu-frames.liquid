@@ -1,0 +1,78 @@
+<div class="ocu-sec {{ section.settings.tone }}"><div class="ocu-in">
+  <div class="ocu-rowhead"><h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+  <div class="ocu-shop ocu-shop--three">
+    {%- assign frames = section.settings.collection.products | where: 'available' | sort: 'title' -%}
+    {%- for product in frames -%}
+      {%- capture fit -%}{%- render 'ocu-fact', product: product, fact: 'fit' -%}{%- endcapture -%}
+      {%- if fit == blank -%}{%- continue -%}{%- endif -%}
+      <a class="ocu-card" href="{{ product.url }}">
+        <div class="ocu-card__img">{%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" loading="lazy">{%- endif -%}</div>
+        <h3>{{ product.title | escape }}</h3>
+        <p>{{ fit }}</p>
+        <p><b>{% if product.price_varies %}From {% endif %}{{ product.price_min | money_without_trailing_zeros }}</b></p>
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.button != blank and section.settings.collection != blank -%}<a class="ocu-btn" style="margin-top: 44px" href="{{ section.settings.collection.url }}">{{ section.settings.button | escape }}</a>{%- endif -%}
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Shop the glasses",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Glasses for the two hours before bed"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Try them for 14 nights, with a full refund if they don't help"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Shop sleep glasses"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows each frame tagged small, medium or large."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-dusk"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Shop the glasses"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<div class="ocu-sec {{ section.settings.tone }} ocu-words"><div class="ocu-in ocu-two">
+  <h2 class="ocu-h2">{{ section.settings.heading | escape }}</h2>
+  <div class="ocu-words__text">{{ section.settings.text }}</div>
+</div></div>
+
+{% schema %}
+{
+  "name": "Ocu: Words",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why sleep matters"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Add your text here.</p>"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "ocu-night",
+          "label": "Night"
+        },
+        {
+          "value": "ocu-dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "ocu-pale",
+          "label": "Pale"
+        }
+      ],
+      "default": "ocu-pale"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ocu: Words"
+    }
+  ]
+}
+{% endschema %}
