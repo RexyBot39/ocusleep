@@ -68,7 +68,7 @@
         "2b107e87-13a6-48b2-8387-4ba7f5c3cf4a": {
           "type": "text",
           "settings": {
-            "text": "<p>Once the SCN has received information about external light through the ipRGCs, It can then signal the melatonin secretion process in the pineal gland. This process, which establishes the rhythm of the daily 24 hour cycle, is known as circadian entrainment. The SCN is also directly involved in sleep temperature regulation and the release of cortisol. Exciting new research has not only validated this process, but has also shown there are additional neurological pathways that are impacted by the light transmitted through the ipRGCs.</p>",
+            "text": "<p>Once the SCN has received information about external light through the ipRGCs, it can then signal the melatonin secretion process in the pineal gland. This process, which establishes the rhythm of the daily 24 hour cycle, is known as circadian entrainment. The SCN is also directly involved in sleep temperature regulation and the release of cortisol. Research also suggests there are additional neurological pathways that are impacted by the light transmitted through the ipRGCs.</p>",
             "text_style": "body"
           }
         }
@@ -98,8 +98,8 @@
       "type": "ocu-light",
       "settings": {
         "tone": "ocu-dusk",
-        "heading": "What our lens blocks",
-        "text": "Most blue-light glasses stop at 415 nm. Ocusleep keeps going, through the rest of the blue range and into green."
+        "heading": "What our lens does",
+        "text": "Daytime blue-light glasses are close to clear. Ours are orange, so they filter blue light and some green light, from screens and from the lamps around you."
       }
     },
     "nights": {
@@ -108,7 +108,8 @@
         "link": "shopify://collections/products",
         "photo": "man-cream",
         "shape": "1 / 1",
-        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses",
+        "text": "<p>If you’re not happy with them, send them back for a full refund. Prescription pairs are included.</p>"
       }
     },
     "studies": {
@@ -117,71 +118,35 @@
         "study1": {
           "type": "study",
           "settings": {
-            "text": "Amber lenses to block blue light and improve sleep: a randomized trial",
-            "source": "Burkhart and Phelps, Chronobiology International, 2009",
-            "link": "https://doi.org/10.3109/07420520903523719"
+            "text": "Ordinary room light before bed delayed melatonin, your body’s night-time hormone, in 99% of the 116 people tested, compared with very dim light.",
+            "source": "Gooley and colleagues, Journal of Clinical Endocrinology and Metabolism, 2011",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/21193540/"
           }
         },
         "study2": {
           "type": "study",
           "settings": {
-            "text": "Blocking nocturnal blue light for insomnia: a randomized controlled trial",
-            "source": "Shechter, Kim, St-Onge and Westwood, Journal of Psychiatric Research, 2018",
-            "link": "https://doi.org/10.1016/j.jpsychires.2017.10.015"
+            "text": "Even fairly dim light can matter. In 55 adults, evening light of 30 lux delayed melatonin by 77 minutes on average, though some people were far more sensitive than others.",
+            "source": "Phillips and colleagues, Proceedings of the National Academy of Sciences, 2019",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/31138694/"
           }
         },
         "study3": {
           "type": "study",
           "settings": {
-            "text": "Protective effect of blue-light shield eyewear for adults against light pollution from self-luminous devices used at night",
-            "source": "Ayaki and colleagues, Chronobiology International, 2016",
-            "link": "https://doi.org/10.3109/07420528.2015.1119158"
-          }
-        },
-        "study4": {
-          "type": "study",
-          "settings": {
-            "text": "Effect of blue-blocking glasses in major depressive disorder with sleep onset insomnia: a randomized, double-blind, placebo-controlled study",
-            "source": "Esaki and colleagues, Chronobiology International, 2017",
-            "link": "https://doi.org/10.1080/07420528.2017.1318893"
-          }
-        },
-        "study5": {
-          "type": "study",
-          "settings": {
-            "text": "Attenuation of short wavelengths alters sleep and the ipRGC pupil response",
-            "source": "Ostrin, Abbott and Queener, Ophthalmic and Physiological Optics, 2017",
-            "link": "https://doi.org/10.1111/opo.12385"
-          }
-        },
-        "study6": {
-          "type": "study",
-          "settings": {
-            "text": "Strategies to decrease social jetlag: reducing evening blue light advances sleep and melatonin",
-            "source": "Zerbini, Kantermann and Merrow, European Journal of Neuroscience, 2020",
-            "link": "https://doi.org/10.1111/ejn.14293"
-          }
-        },
-        "study7": {
-          "type": "study",
-          "settings": {
-            "text": "Blue blocker glasses as a countermeasure for alerting effects of evening light-emitting diode screen exposure in male teenagers",
-            "source": "van der Lely and colleagues, Journal of Adolescent Health, 2015",
-            "link": "https://doi.org/10.1016/j.jadohealth.2014.08.002"
+            "text": "Studies of tinted glasses are small and mixed. In one with 20 healthy adults, people felt they fell asleep a little faster, but sleep trackers didn’t show better sleep.",
+            "source": "Bigalke and colleagues, 2021",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/33707105/"
           }
         }
       },
       "block_order": [
         "study1",
         "study2",
-        "study3",
-        "study4",
-        "study5",
-        "study6",
-        "study7"
+        "study3"
       ],
       "settings": {
-        "heading": "The studies"
+        "heading": "What the research says"
       }
     }
   },

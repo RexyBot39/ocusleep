@@ -102,7 +102,8 @@
 .ocu-home .ocu-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; }
 .ocu-home .ocu-h1 { flex: 1 1 560px; }
 .ocu-home__side { flex: 0 1 380px; }
-.ocu-home__side .ocu-btn { margin-top: 24px; }
+.ocu-home__side .ocu-btn { margin: 24px 10px 0 0; }
+.ocu-home__side .ocu-btn + .ocu-btn { margin-top: 12px; }
 @media (max-width: 749px) { .ocu-home::after { background: linear-gradient(0deg, rgba(12,19,40,1) 38%, rgba(12,19,40,.5) 62%, rgba(12,19,40,.05) 100%); } .ocu-home .ocu-h1 { flex-basis: 100%; } }
 
 /* ---------- Evening timeline ---------- */
@@ -123,12 +124,13 @@
 .ocu-row em { font-style: normal; display: block; margin-top: 10px; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 749px) { .ocu main a.ocu-row { grid-template-columns: 1fr; gap: 8px; } }
 
-/* ---------- Light chart ---------- */
-.ocu-bars { display: grid; gap: 30px; }
-.ocu-bars > div > b { font-weight: 600; font-size: 19px; }
-.ocu-bar { height: 44px; margin: 10px 0 8px; background: #33406B; display: flex; }
-.ocu-bar i { display: block; height: 100%; background: var(--ocu-pale); }
-.ocu-bar i + i { background: linear-gradient(90deg, var(--ocu-moon), #33406B); }
+/* ---------- Lens comparison ---------- */
+.ocu .ocu-compare { margin: 0; }
+.ocu-compare > div { border-top: 1px solid var(--ocu-moon); padding: 22px 0 30px; }
+.ocu-compare dt { font: 400 30px/1.15 var(--ocu-serif); }
+.ocu-compare dd { margin: 8px 0 0; font-size: 18px; }
+.ocu .ocu-compare__img { margin-top: 22px; background: #fff; border-radius: var(--ocu-radius); padding: 14px 24px; }
+.ocu-compare__img img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
 
 /* ---------- Quotes ---------- */
 .ocu .ocu-quote { margin: 0; font: 400 clamp(30px, 3.4vw, 46px)/1.18 var(--ocu-serif); letter-spacing: -.015em; }
@@ -424,3 +426,5 @@
 
 .ocu-paras { max-width: 760px; margin: 0 auto; }
 .ocu .ocu-paras p { margin: 0 0 20px; }
+.ocu .ocu-rxnote { margin: 16px 0 0; font-size: 16px; }
+.ocu .footer .list-social__link svg, .ocu .footer .list-social__link svg path { fill: currentColor; }

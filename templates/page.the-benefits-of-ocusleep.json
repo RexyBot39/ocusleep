@@ -10,7 +10,7 @@
         "padding_top": 28,
         "padding_bottom": 60,
         "hero_photo": "phone",
-        "hero_text": "Your eyes: the key to better sleep"
+        "hero_text": "Keep your evening. Dim the light."
       }
     },
     "nights": {
@@ -21,7 +21,7 @@
         "shape": "1 / 1",
         "alt": "Smiling man in a cream sweater wearing Ocusleep glasses",
         "heading": "What is the 14‑Day Challenge?",
-        "text": "<p>We’re so confident in the effectiveness of Ocusleep™ that we’ve created the 14-Day Sleep Challenge Guarantee™. Wear the glasses for 14 days, and if you don’t notice a significant improvement in falling asleep, you can return them for a full refund—no questions asked.</p><p>Let Ocusleep™ be your simple, natural solution to better rest.</p>",
+        "text": "<p>Wear them for 14 nights. If you’re not happy with them, ask for a return within 21 days of delivery and we’ll refund you in full. Prescription pairs are included.</p>",
         "button": "Shop sleep glasses"
       }
     },
@@ -29,7 +29,7 @@
       "type": "ocu-split",
       "settings": {
         "heading": "What is Ocusleep™?",
-        "text": "<p>Ocusleep™ is a revolutionary solution developed by eye doctors to help you fall asleep naturally. Our specially designed lenses feature a precision tint that filters out specific wavelengths of light that interfere with your brain’s production of melatonin—the essential sleep hormone.</p>",
+        "text": "<p>Ocusleep™ glasses are evening glasses designed by eye doctors. The orange lenses filter blue light and some green light, the colors your body clock responds to most.</p><p>Order them with or without your prescription, including bifocals and progressives.</p>",
         "button": "",
         "photo": "woman-arch",
         "shape": "1 / 1",
@@ -41,7 +41,7 @@
       "type": "ocu-split",
       "settings": {
         "heading": "Why do I need Ocusleep™?",
-        "text": "<p>Trouble falling asleep is a widespread issue affecting people of all ages, worsened by increased exposure to LED lighting and electronic screens. These devices emit high-intensity light that disrupts your body’s natural sleep rhythm, making it harder to unwind and rest.</p>",
+        "text": "<p>Lamps, TVs and phones keep our evenings bright, and your body clock reads bright light as daytime. Ocusleep™ dims that light for your eyes, so you don’t have to switch everything off.</p>",
         "button": "",
         "photo": "bed",
         "shape": "5 / 4",
@@ -54,7 +54,7 @@
       "type": "ocu-light",
       "settings": {
         "heading": "How does Ocusleep™ work?",
-        "text": "Exposure to blue and green light in the evening sends signals to specialized cells in your eyes that tell your brain to stay awake. This disrupts the natural release of melatonin. Ocusleep™ lenses are infused with a custom pigment that effectively blocks blue light and part of the green light spectrum, allowing your body to naturally produce melatonin and prepare for sleep.",
+        "text": "Cells in your eyes respond most to blue and green light, and use it to help set your body clock. Bright light in the evening can delay melatonin, the hormone your body releases at night. Ocusleep™ lenses filter blue light and some green light before it reaches your eyes.",
         "tone": "ocu-dusk"
       }
     },
@@ -62,7 +62,7 @@
       "type": "ocu-split",
       "settings": {
         "heading": "Why are the lenses orange?",
-        "text": "<p>The vibrant orange tint of Ocusleep™ lenses is not only visually soothing but also integral to their effectiveness. While the color may seem bold at first, your eyes quickly adjust, and your vision remains clear and comfortable, ensuring no negative impact on your visual experience.</p>",
+        "text": "<p>Because orange filters blue. The tint is strong on purpose, so whites look warm and blues look dull or dark. You can still read and watch TV.</p><p>Don’t drive in them, or wear them when you need to judge colors such as traffic lights.</p>",
         "button": "",
         "photo": "man-blue",
         "shape": "1 / 1",
@@ -73,8 +73,8 @@
     "crucial": {
       "type": "ocu-words",
       "settings": {
-        "heading": "Why is sleep so crucial?",
-        "text": "<p>Sleep is vital for your overall well-being, directly impacting your physical health, mental sharpness, and emotional resilience. Chronic sleep deprivation is linked to serious health conditions, including diabetes, high blood pressure, obesity, Alzheimer’s disease, and even a shortened lifespan.</p>",
+        "heading": "Are they a treatment?",
+        "text": "<p>No. They’re one part of a good evening, along with a regular bedtime, a cool, dark room and less caffeine late in the day. If you regularly struggle to sleep, please talk to your doctor.</p>",
         "tone": "ocu-pale"
       }
     }

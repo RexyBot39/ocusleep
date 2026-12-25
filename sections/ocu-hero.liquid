@@ -7,7 +7,7 @@
 {%- endif -%}
   <div class="ocu-sec"><div class="ocu-in">
     <h1 class="ocu-h1">{{ section.settings.heading | escape }}</h1>
-    <div class="ocu-home__side"><p class="ocu-lead">{{ section.settings.text | escape }}</p>{%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}</div>
+    <div class="ocu-home__side"><p class="ocu-lead">{{ section.settings.text | escape }}</p>{%- if section.settings.button != blank and section.settings.link != blank -%}<a class="ocu-btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{%- endif -%}{%- if section.settings.button_2 != blank and section.settings.link_2 != blank -%}<a class="ocu-btn ocu-btn--line" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 | escape }}</a>{%- endif -%}</div>
   </div></div>
 </div>
 
@@ -26,7 +26,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Glasses designed by eye doctors to filter the light that tells your brain to stay awake. Put them on two hours before bed."
+      "default": "Evening glasses designed by eye doctors and made in your prescription, so you can keep your evening and dim the light."
     },
     {
       "type": "text",
@@ -38,6 +38,16 @@
       "type": "url",
       "id": "link",
       "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2",
+      "label": "Second button"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Second button link"
     },
     {
       "type": "image_picker",

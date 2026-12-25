@@ -3,7 +3,10 @@
     "hero": {
       "type": "ocu-hero",
       "settings": {
-        "link": "shopify://collections/products"
+        "link": "shopify://collections/products",
+        "text": "Evening glasses designed by eye doctors and made in your prescription, so you can keep your evening and dim the light.",
+        "button_2": "Add your prescription",
+        "link_2": "shopify://pages/add-prescription-lenses"
       }
     },
     "evening": {
@@ -21,7 +24,7 @@
           "type": "step",
           "settings": {
             "time": "9 pm",
-            "text": "The lenses keep blocking blue light, from every screen and every lamp."
+            "text": "The lenses filter blue light from every screen and every lamp."
           }
         },
         "step3": {
@@ -92,36 +95,57 @@
         "question1": {
           "type": "question",
           "settings": {
-            "question": "Am I a good candidate for Ocusleep glasses™?",
-            "answer": "If you have trouble falling asleep at night, you are a good candidate to try Ocusleep glasses™.\n\nOcusleep glasses™ are clinically formulated to block all blue and certain green wavelengths from artificial light sources that are responsible for disrupting natural melatonin release before bed. If you are having trouble falling asleep at night, Ocusleep glasses™ can help improve your body's natural ability to release melatonin, as well as lower internal body temperature. This will allow you to fall asleep naturally."
+            "question": "Who are Ocusleep glasses™ for?",
+            "answer": "Anyone who spends the evening with the lights, TV or phone on and wants less blue light before bed. They come with or without a prescription, including bifocals and progressives.\n\nThey aren’t a treatment for insomnia or any other condition. If you regularly struggle to sleep, please talk to your doctor."
           }
         },
         "question2": {
           "type": "question",
           "settings": {
-            "question": "Why not just take a melatonin pill?",
-            "answer": "For most of us, our body creates the perfect amount of natural melatonin. There is no supplement that can replicate this source. If we take store bought melatonin, we are modifying the optimal amount our body requires. While short term usage is generally considered safe, there is question about long term safety. In addition\n\nMelatonin supplements may cause side effects including daytime sleepiness\nMelatonin supplements are known to interact with various prescription medications including certain diabetes, hypertension, contraceptive, blood thinners, and antidepressants\nMelatonin supplements should be avoided during pregnancy\nMelatonin supplement manufacturing is not regulated by the FDA and there are significant disagreements regarding recommended dosage\nThere is concern melatonin supplements may interfere with development during adolescence\nIndividuals with depression, hypertension, bleeding disorders, and seizures should exercise caution as melatonin supplements may make these conditions worse.\nThere are no studies showing the safety of longer-term use (often considered greater than one year)"
+            "question": "Can I return prescription glasses?",
+            "answer": "Yes. Wear them for 14 nights. If you’re not happy, ask for a return within 21 days of delivery and we’ll refund you in full. Prescription pairs are included."
           }
         },
         "question3": {
           "type": "question",
           "settings": {
-            "question": "How long does it take for Ocusleep glasses™ to start working?",
-            "answer": "Most people will notice the improved ability to fall asleep within one week of wearing the glasses. We offer a 14 day Sleep challenge guarantee so If you are not noticing an improvement in your ability to fall asleep within 2 weeks, you can return the Ocusleep glasses for a full refund."
+            "question": "When do I wear them?",
+            "answer": "Put them on about two hours before you plan to sleep, and keep them on until the lights are out."
           }
         },
         "question4": {
           "type": "question",
           "settings": {
-            "question": "When do I wear the Ocusleep glasses™?",
-            "answer": "For best results, we recommend wearing the Ocusleep glasses™ at least 2 hours before your normal sleep time."
+            "question": "How soon will I notice a difference?",
+            "answer": "It varies, and not everyone will. Give them 14 nights in a row before you decide."
           }
         },
         "question5": {
           "type": "question",
           "settings": {
+            "question": "Will colors look different?",
+            "answer": "Yes. The orange tint is strong on purpose, so whites look warm and blues look dull or dark. You can still read and watch TV.\n\nDon’t drive in them, or wear them when you need to judge colors such as traffic lights."
+          }
+        },
+        "question6": {
+          "type": "question",
+          "settings": {
+            "question": "How are they different from clear blue-light glasses?",
+            "answer": "Clear blue-light glasses are mostly made for daytime computer work and look nearly colorless. Ocusleep lenses are visibly orange and made for the hours before bed. They filter blue light and some green light."
+          }
+        },
+        "question7": {
+          "type": "question",
+          "settings": {
+            "question": "Are they a replacement for melatonin?",
+            "answer": "They’re a different thing. Melatonin is a supplement you take. Ocusleep glasses are something you wear, and they don’t contain or add melatonin. If you take melatonin or any other medicine, talk to your doctor or pharmacist before you change it."
+          }
+        },
+        "question8": {
+          "type": "question",
+          "settings": {
             "question": "What else can I do to help me fall asleep?",
-            "answer": "Ocusleep glasses™ are an important part of your overall sleep hygiene. Other easy steps you can take to help fall asleep are:\n\nAvoid caffeine after 2:30 in the afternoon\nStick with a consistent sleep schedule\nMake sure to start the day right with exposure to natural sunlight. This will kickstart your body in the morning.\nLimit exercise before bed\nCreate a comfortable sleep environment-room temperature of around 65 F, low lighting, minimal distractions\nTry listening to soothing music, such as binaural beats which have been shown to help with sleep\nSleep Hygiene is a hot topic in the medical community. There are many factors that may contribute to difficulties falling asleep. We always recommend that anyone who continues to have sleeping difficulty should consult with a medical professional to rule out other causes"
+            "answer": "A few simple habits help:\n\nAvoid caffeine from mid-afternoon\nKeep a consistent sleep schedule\nGet natural light in the morning\nAvoid hard exercise right before bed\nKeep your bedroom cool, dark and quiet\n\nIf you keep having trouble sleeping, see a medical professional to rule out other causes."
           }
         }
       },
@@ -130,33 +154,40 @@
         "question2",
         "question3",
         "question4",
-        "question5"
+        "question5",
+        "question6",
+        "question7",
+        "question8"
       ]
     },
     "research": {
       "type": "ocu-research",
-      "settings": {},
+      "settings": {
+        "heading": "What the research says"
+      },
       "blocks": {
         "study1": {
           "type": "study",
           "settings": {
-            "text": "Harvard researchers compared 6.5 hours of blue light with green light of similar brightness. Blue light suppressed melatonin for about twice as long and shifted the body clock by twice as much (3 hours vs. 1.5 hours)."
+            "text": "Ordinary room light before bed delayed melatonin, your body’s night-time hormone, in 99% of the 116 people tested, compared with very dim light.",
+            "source": "Gooley and colleagues, Journal of Clinical Endocrinology and Metabolism, 2011",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/21193540/"
           }
         },
         "study2": {
           "type": "study",
           "settings": {
-            "text": "Adults who wore amber-tinted glasses for three hours before bed improved their sleep quality considerably, compared with a group who wore yellow-tinted lenses that blocked only ultraviolet light.",
-            "source": "Burkhart and Phelps, Chronobiology International, 2009",
-            "link": "https://doi.org/10.3109/07420520903523719"
+            "text": "Even fairly dim light can matter. In 55 adults, evening light of 30 lux delayed melatonin by 77 minutes on average, though some people were far more sensitive than others.",
+            "source": "Phillips and colleagues, Proceedings of the National Academy of Sciences, 2019",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/31138694/"
           }
         },
         "study3": {
           "type": "study",
           "settings": {
-            "text": "A randomized controlled trial tested blocking blue light at night for people with insomnia.",
-            "source": "Shechter and colleagues, Journal of Psychiatric Research, 2018",
-            "link": "https://doi.org/10.1016/j.jpsychires.2017.10.015"
+            "text": "Studies of tinted glasses are small and mixed. In one with 20 healthy adults, people felt they fell asleep a little faster, but sleep trackers didn’t show better sleep.",
+            "source": "Bigalke and colleagues, 2021",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/33707105/"
           }
         }
       },
@@ -174,8 +205,8 @@
         "text": "<p>A few short questions to help you decide if Ocusleep is right for you.</p>",
         "button": "Take the quiz",
         "link": "shopify://pages/sleep-quiz",
-        "photo": "man-blue",
-        "alt": "Man in a blue shirt wearing Ocusleep glasses",
+        "photo": "woman-arch",
+        "alt": "Smiling woman in a blue sweater wearing Ocusleep glasses",
         "flip": true,
         "shape": "1 / 1"
       }
@@ -186,7 +217,8 @@
         "link": "shopify://collections/products",
         "photo": "man-cream",
         "shape": "1 / 1",
-        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses",
+        "text": "<p>If you’re not happy with them, send them back for a full refund. Prescription pairs are included.</p>"
       }
     },
     "video": {
@@ -195,10 +227,25 @@
         "heading": "How Ocusleep works",
         "poster": "shopify://shop_images/Rectangle_1660_1.png"
       }
+    },
+    "rx": {
+      "type": "ocu-split",
+      "settings": {
+        "heading": "One pair, made in your prescription",
+        "text": "<p>Single vision is $120. Bifocals and progressives are $140. Type in your prescription or upload a photo of it.</p><p>Not right for you after 14 nights? Send them back for a full refund. Yes, prescription pairs too.</p>",
+        "button": "Start with your prescription",
+        "link": "shopify://pages/add-prescription-lenses",
+        "photo": "man-blue",
+        "shape": "1 / 1",
+        "alt": "Man in a blue shirt wearing Ocusleep glasses",
+        "tone": "ocu-pale",
+        "flip": false
+      }
     }
   },
   "order": [
     "hero",
+    "rx",
     "evening",
     "video",
     "sizes",

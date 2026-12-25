@@ -25,21 +25,21 @@
         "template--15919985066166__d29355f6-ff88-4d7c-9d03-2a4f088e945d-166844254892f3564c-1": {
           "type": "text",
           "settings": {
-            "text": "<p>Hi, nice to meet you! We’re so glad you’re here. We’d like to introduce ourselves and let you know how Ocusleep™ came to be.</p>",
+            "text": "<p>We’re eye doctors and parents, and we founded Ocusleep™. It started when we watched our own children struggle to fall asleep after hours of screen time during remote learning.</p>",
             "text_style": "body"
           }
         },
         "a228b223-4cbe-4f1d-891a-f65fcab21c83": {
           "type": "text",
           "settings": {
-            "text": "<p>We are eye doctors, but more importantly, we are parents. This all started when we noticed our own children having trouble falling asleep after long days and evenings on screens, particularly during remote learning. Even after this period of time, we realized that electronic devices are always going to be a part of our daily lives and wished there was something we could do to help not only our children, but everyone who uses these devices regularly. So, we turned to one of the things we know best, science.</p>",
+            "text": "<p>Screens and bright rooms are part of modern evenings, and we didn’t think the answer was to switch everything off. Your body clock responds most to blue and green light, so we designed a lens that filters blue and some green light in the hours before bed.</p>",
             "text_style": "body"
           }
         },
         "0dcfdd9a-2f88-4fe1-8a01-757566bd2de8": {
           "type": "text",
           "settings": {
-            "text": "<p>Staring at illuminated devices can stimulate the brain and suppress the body’s natural production of melatonin, a hormone that signals the body to fall asleep.</p>",
+            "text": "<p>We made it for our own families first. Now we make it for anyone who wants to keep their evening and dim the light.</p>",
             "text_style": "body"
           }
         }
@@ -54,7 +54,7 @@
         "image": "shopify://shop_images/Group_465_2.png",
         "discription": true,
         "discription_title": "",
-        "discription_detail": "For relief, Americans have turned to melatonin supplement pills at a startling rate. These pills are not FDA-regulated and have a total of 66 known drug interactions. They also come with a host of potential side-effects, including daytime drowsiness, short term depression, irritability, dizziness, and stomach cramps. We don't know much about the long-term safety of these products either, particularly with still-developing children.\nAfter learning about the side effects of melatonin, we no longer felt confident giving it to our kids, or even taking it ourselves. We then set out to develop the safest product that could naturally help with insomnia. While they were the reason why we started on this path, this product is great for everyone, of all ages.\nAll Ocusleep lenses are custom made to your exact specifications in our world class New York facilities. Our dedicated customer service department is also located in the same building.\nWhen it comes to our loved ones, we want only the safest, scientifically-tested products. As doctors and as parents, we are very proud and confident of the safety and natural effectiveness of Ocusleep™. We can’t wait for you to try a pair!",
+        "discription_detail": "Our lenses are made in our New York facilities, where our customer service team works too. Order them without a prescription, or in single vision, bifocals or progressives.\nWear them for 14 nights. If you’re not happy, ask for a return within 21 days of delivery and we’ll refund you in full. Prescription pairs are included.",
         "height": "adapt",
         "desktop_image_width": "medium",
         "layout": "image_first",
@@ -73,7 +73,8 @@
         "link": "shopify://collections/products",
         "photo": "man-cream",
         "shape": "1 / 1",
-        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses"
+        "alt": "Smiling man in a cream sweater wearing Ocusleep glasses",
+        "text": "<p>If you’re not happy with them, send them back for a full refund. Prescription pairs are included.</p>"
       }
     }
   },

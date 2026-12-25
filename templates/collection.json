@@ -18,7 +18,7 @@
       "type": "ocu-split",
       "settings": {
         "heading": "Add your prescription to any frame",
-        "text": "<p>Single vision from $120. Bifocals and progressives, $140. Pick your frame, then enter your prescription or upload a photo of it.</p>",
+        "text": "<p>Single vision is $120. Bifocals and progressives are $140. Type in your prescription or upload a photo of it.</p><p>Not right for you after 14 nights? Send them back for a full refund. Yes, prescription pairs too.</p>",
         "button": "Start with your prescription",
         "link": "shopify://pages/add-prescription-lenses",
         "photo": "man-blue",
@@ -30,7 +30,7 @@
   },
   "order": [
     "shop",
-    "light",
-    "nights"
+    "nights",
+    "light"
   ]
 }
